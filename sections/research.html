@@ -30,7 +30,7 @@
     background:var(--wb-accent); border-radius:2px;
   }
 
-  /* 换字体；标签、方向小标题、年份、节标题仍用无衬线/等宽，保住层级 */
+  /* 字号微调后换字体；标签、方向小标题、年份、节标题仍用无衬线/等宽，保住层级 */
   .wb-wrap .wb-title,
   .wb-wrap .wb-meta,
   .wb-wrap .wb-book-meta{font-family:var(--wb-serif);}
@@ -91,7 +91,12 @@
   .wb-wrap .wb-book-title a:hover,
   .wb-wrap .wb-book-title a:focus-visible{color:var(--wb-accent); border-bottom-color:currentColor;}
   .wb-wrap .wb-book-meta{margin:.4rem 0 0; font-size:.85rem; color:var(--wb-meta);}
-  .wb-wrap .wb-note{font-size:.84em; font-weight:400; color:var(--wb-meta);}
+
+  /* 行内备注：比正文小一号，用暖赭色与正文区分 */
+  .wb-wrap .wb-note{
+    font-size:.82em; font-weight:400;
+    color:#a9762f;
+  }
 
   @media (max-width:560px){
     .wb-wrap .wb-list > li{grid-template-columns:3.4rem minmax(0,1fr); column-gap:.65rem;}
@@ -103,6 +108,7 @@
       --wb-line:rgba(210,215,222,.18); --wb-meta:#98a1ab;
       --wb-key-bg:#8fb6d6; --wb-key-fg:#12212e;
     }
+    .wb-wrap .wb-note{color:#d9a35c;}
   }
 </style>
 
@@ -114,32 +120,10 @@
   <div class="content">
     <section class="wb-wrap">
 
-      <h2 class="wb-sub">学术著作</h2>
-      <div class="wb-book">
-        <p class="wb-book-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/zzcg/2380109/content/7245.htm#zzcg">复数的多样性与统一性——基于赣语宜春话的个案研究</a></p>
-        <p class="wb-book-meta"><span class="wb-tag">专著</span>中国社会科学出版社 · 北京</p>
-      </div>
-
-      <h2 class="wb-sub">教学项目</h2>
-      <ul class="wb-list flow">
-        <li>
-          <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/kyxm/2380110/content/14611.htm#kyxm">AI融入文化素质教育课程教学全过程的探索与实践——以“中国语言的传统当下与未来”为例</a></p>
-          <p class="wb-meta"><span class="wb-tag">本科教改重点项目</span>华中科技大学</p>
-        </li>
-        <li>
-          <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/kyxm/2380110/content/12676.htm#kyxm">研究生公共课《中国语文》教学研究</a></p>
-          <p class="wb-meta"><span class="wb-tag">研究生教改项目</span>华中科技大学 · 2025WT001</p>
-        </li>
-        <li>
-          <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/kyxm/2380110/content/11824.htm#kyxm">“思政+知识+能力”目标下《中国语文》通识课语言板块建设路径研究</a></p>
-          <p class="wb-meta"><span class="wb-tag">本科生教改项目</span>华中科技大学</p>
-        </li>
-      </ul>
-
       <h2 class="wb-sub">科研项目</h2>
       <ul class="wb-list flow">
         <li>
-          <p class="wb-title">中国境内肺部吸气音的分布功能及其扩散融合机制研究（我真的没有改行做语音啊哈哈哈哈，这是一个“语音-语法”界面的研究，超好玩的，后面有详细介绍）</p>
+          <p class="wb-title">中国境内肺部吸气音的分布功能及其扩散融合机制研究<span class="wb-note">（我真的没有改行做语音啊哈哈哈哈，这是一个“语音-语法”界面的研究，超好玩的，后面有详细介绍）</span></p>
           <p class="wb-meta"><span class="wb-tag wb-tag--key">国家社科基金青年项目</span>2026年 · 26CYY140 · 在研</p>
         </li>
         <li>
@@ -244,6 +228,28 @@
             <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112501.htm#lwcg">生成语言学框架下的西北接触方言分析问题</a></p>
             <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星 ·《兰州大学学报（社会科学版）》2021(4): 150–160</p>
           </div>
+        </li>
+      </ul>
+
+      <h2 class="wb-sub">学术著作</h2>
+      <div class="wb-book">
+        <p class="wb-book-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/zzcg/2380109/content/7245.htm#zzcg">复数的多样性与统一性——基于赣语宜春话的个案研究</a></p>
+        <p class="wb-book-meta"><span class="wb-tag">专著</span>中国社会科学出版社 · 北京</p>
+      </div>
+
+      <h2 class="wb-sub">教学项目</h2>
+      <ul class="wb-list flow">
+        <li>
+          <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/kyxm/2380110/content/14611.htm#kyxm">AI融入文化素质教育课程教学全过程的探索与实践——以“中国语言的传统当下与未来”为例</a></p>
+          <p class="wb-meta"><span class="wb-tag">本科教改重点项目</span>华中科技大学</p>
+        </li>
+        <li>
+          <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/kyxm/2380110/content/12676.htm#kyxm">研究生公共课《中国语文》教学研究</a></p>
+          <p class="wb-meta"><span class="wb-tag">研究生教改项目</span>华中科技大学 · 2025WT001</p>
+        </li>
+        <li>
+          <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/kyxm/2380110/content/11824.htm#kyxm">“思政+知识+能力”目标下《中国语文》通识课语言板块建设路径研究</a></p>
+          <p class="wb-meta"><span class="wb-tag">本科生教改项目</span>华中科技大学</p>
         </li>
       </ul>
     </section>
