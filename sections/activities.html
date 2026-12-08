@@ -5,7 +5,7 @@
   <div class="content">
     <section class="ac-wrap">
       <style>
-        /* ===== 07 学术活动：同行评议，仅作用于本面板 ===== */
+        /* ===== 07 学术活动：学术会议 + 同行评议，仅作用于本面板 ===== */
         .ac-wrap{
           --ac-line:#e1e7e8;
           --ac-muted:#647580;
@@ -25,6 +25,68 @@
           margin:26px 0 12px; padding:0; border:0;
           font-size:1.05rem; font-weight:600; letter-spacing:.04em; line-height:1.5;
           color:#193244;
+        }
+
+        /* --- 学术会议：时间线卡片，新会议插在最上面 --- */
+        .ac-wrap .ac-confs{list-style:none; margin:0; padding:0;}
+        .ac-wrap .ac-confs > li{
+          position:relative; margin:0; padding:15px 0 17px 22px;
+          border-top:1px solid var(--ac-line);
+        }
+        .ac-wrap .ac-confs > li:last-child{border-bottom:1px solid var(--ac-line);}
+        .ac-wrap .ac-confs > li::before{
+          content:""; position:absolute; left:0; top:22px;
+          width:7px; height:7px; border-radius:50%;
+          background:var(--ac-accent);
+          box-shadow:0 0 0 3px rgba(22,115,111,.13);
+        }
+
+        /* 日期 + 身份标签 */
+        .ac-wrap .ac-conf-head{
+          display:flex; flex-wrap:wrap; align-items:baseline; gap:.5rem .8rem;
+          margin:0 0 .5rem;
+        }
+        .ac-wrap .ac-conf-date{
+          font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+          font-size:.8rem; letter-spacing:.02em;
+          color:var(--ac-accent); font-variant-numeric:tabular-nums;
+        }
+        .ac-wrap .ac-conf-role{
+          font-size:.72rem; letter-spacing:.04em;
+          padding:.08rem .45rem; border-radius:3px;
+          color:var(--ac-accent); background:rgba(22,115,111,.08);
+        }
+
+        /* 会议名称：宋体 */
+        .ac-wrap .ac-conf-name{
+          margin:0 0 .55rem; font-family:var(--ac-serif);
+          font-size:1.02rem; font-weight:600; line-height:1.6;
+          color:#20323c;
+        }
+
+        /* 主办方 / 地点：标签 + 值 */
+        .ac-wrap .ac-conf-facts{margin:0; display:grid; gap:.25rem;}
+        .ac-wrap .ac-conf-facts > div{
+          display:grid; grid-template-columns:4.2rem minmax(0,1fr);
+          gap:.5rem; align-items:baseline;
+          font-size:.9rem; line-height:1.7;
+        }
+        .ac-wrap .ac-conf-facts dt{
+          font-size:.78rem; letter-spacing:.04em; color:var(--ac-muted);
+        }
+        .ac-wrap .ac-conf-facts dd{margin:0; font-family:var(--ac-serif);}
+
+        /* 报告题目：左侧细线引文块 */
+        .ac-wrap .ac-conf-talk{
+          margin:.6rem 0 0; padding:.5rem .85rem;
+          border-left:2px solid rgba(22,115,111,.42);
+          background:rgba(22,115,111,.045); border-radius:0 4px 4px 0;
+          font-family:var(--ac-serif); font-size:.94rem; line-height:1.7;
+        }
+        .ac-wrap .ac-conf-talk b{
+          font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+          font-size:.74rem; font-weight:600; letter-spacing:.05em;
+          color:var(--ac-accent); margin-right:.4rem;
         }
 
         /* --- 期刊外审：两列目录式排列 --- */
@@ -77,13 +139,44 @@
 
         @media (max-width:720px){
           .ac-wrap .ac-h{margin:22px 0 10px;}
+          .ac-wrap .ac-confs > li{padding:14px 0 16px 18px;}
+          .ac-wrap .ac-conf-facts > div{grid-template-columns:3.8rem minmax(0,1fr); gap:.4rem;}
           .ac-wrap .ac-journals{grid-template-columns:minmax(0,1fr); column-gap:0;}
           .ac-wrap .ac-journals > li{font-size:16px; padding:.64rem 0 .64rem 13px;}
           .ac-wrap .ac-rows > li{grid-template-columns:4.1rem minmax(0,1fr); column-gap:.75rem; font-size:14px;}
         }
       </style>
 
-      <p class="ac-lede">参与学术共同体的同行评议，担任六家专业期刊外审专家和两家期刊工作人员，并承担教育部平台硕士学位论文评审。</p>
+      <p class="ac-lede">参加学术会议并作报告，参与学术共同体的同行评议，担任六家专业期刊外审专家和两家期刊工作人员，并承担教育部平台硕士学位论文评审。</p>
+
+      <h2 class="ac-h">学术会议</h2>
+      <ul class="ac-confs">
+        <li>
+          <p class="ac-conf-head"><time class="ac-conf-date" datetime="2026-12-05">2026.12.05–06</time><span class="ac-conf-role">口头报告</span></p>
+          <h3 class="ac-conf-name">中国西北地区语言与语言接触学术讨论会</h3>
+          <dl class="ac-conf-facts">
+            <div><dt>主办方</dt><dd>深圳大学人文学院</dd></div>
+            <div><dt>会议地点</dt><dd>广东深圳 · 深圳大学</dd></div>
+          </dl>
+          <p class="ac-conf-talk"><b>报告题目</b>甘青河湟方言临夏话中的吸气音及其语法功能、性质与来源</p>
+        </li>
+        <li>
+          <p class="ac-conf-head"><time class="ac-conf-date" datetime="2026-11-21">2026.11.21</time><span class="ac-conf-role">特邀专家</span></p>
+          <h3 class="ac-conf-name">“语言接触视域下西北民族地区濒危和接触语言研究”2026年学术工作坊</h3>
+          <dl class="ac-conf-facts">
+            <div><dt>主办方</dt><dd>兰州大学文学院 · 国家社科基金冷门绝学研究专项学术团队项目（24VJXT016）</dd></div>
+            <div><dt>会议地点</dt><dd>甘肃兰州·兰州大学</dd></div>
+        </li>
+        <li>
+          <p class="ac-conf-head"><time class="ac-conf-date" datetime="2026-05-30">2026.05.30–31</time><span class="ac-conf-role">报告 / 分会场主持</span></p>
+          <h3 class="ac-conf-name">第二届形式语言学前沿学术会议暨第七届现代汉语副词研究研讨会</h3>
+          <dl class="ac-conf-facts">
+            <div><dt>主办方</dt><dd>武汉大学外国语言文学学院</dd></div>
+            <div><dt>会议地点</dt><dd>湖北武汉 · 武汉大学外国语言文学学院</dd></div>
+          </dl>
+          <p class="ac-conf-talk"><b>报告题目</b>现代汉语否定极性副词的多声形态分化（与王昊合作）；主持5月31日下午“句法、语义”分会场</p>
+        </li>
+      </ul>
 
       <h2 class="ac-h">期刊外审专家和期刊编委</h2>
       <ul class="ac-journals">
