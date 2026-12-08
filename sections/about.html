@@ -4,7 +4,8 @@
      .wb-* 样式与 02 学术成果 / 05 荣誉奖励 为同一套；
      若页面里已粘贴过那两段，本段的 <style> 可直接跳过（规则完全兼容）。
      本次改动：① 教育背景 / 工作经历 两栏并排（.wb-cols / .wb-stack）；
-               ② 正文改用宋体栈 --wb-serif（与 06 学术故事正文一致）。
+               ② 正文改用宋体栈 --wb-serif（与 06 学术故事正文一致）；
+               ③ 新增 .wb-notice 色块，突出页首说明文字。
      原有的 wb-* 规则未改动。
      ============================================================ -->
 <style>
@@ -20,6 +21,22 @@
     --wb-serif:"Songti SC","Noto Serif CJK SC","Noto Serif SC",STSong,"SimSun",serif;
     grid-column:1 / -1;
     width:100%;
+  }
+
+  /* 页首说明：淡琥珀色块 + 左侧竖线，和正文明显区分 */
+  .wb-wrap .wb-notice{
+    display:block;
+    margin:0 0 1.6rem;
+    padding:.9rem 1.15rem;
+    font-family:var(--wb-serif);
+    font-size:.92rem;
+    line-height:1.85;
+    color:#7a4d12;
+    background:#fbf3e2;
+    border:1px solid #e8d3a8;
+    border-left:3px solid #c08a2e;
+    border-radius:0 6px 6px 0;
+    text-wrap:pretty;
   }
 
   .wb-wrap .wb-sub{
@@ -138,6 +155,7 @@
     .wb-wrap .wb-year{font-size:.74rem;}
     .wb-wrap .wb-lede{font-size:.96rem;}
     .wb-wrap .wb-info > div{grid-template-columns:4.2rem minmax(0,1fr); gap:.6rem;}
+    .wb-wrap .wb-notice{font-size:.89rem; padding:.8rem .9rem;}
   }
   /* 窄屏：两列回落为上下排列，列间距改为纵向间距 */
   @media (max-width:760px){
@@ -152,6 +170,12 @@
       --wb-line:rgba(210,215,222,.18); --wb-meta:#98a1ab;
       --wb-key-bg:#8fb6d6; --wb-key-fg:#12212e;
     }
+    .wb-wrap .wb-notice{
+      color:#e8c98f;
+      background:rgba(192,138,46,.12);
+      border-color:rgba(192,138,46,.30);
+      border-left-color:#d9a35c;
+    }
   }
 </style>
 
@@ -162,7 +186,9 @@
   <div class="content">
     <section class="wb-wrap">
 
-      <p class="wb-lede">【学校经常要填各种表格，为了方便AI抓取我的各类成果和信息填表，创建了这个个人主页，实时更新】刘星，1992年生，江西宜春人，浙江大学语言学及应用语言学博士，现任华中科技大学人文学院副教授，博士生导师，院长助理，2022年“武汉英才·青年优秀人才”。目前主要研究的领域是汉语语法，以第一作者身份在 Journal of Chinese Linguistics,《当代语言学》《世界汉语教学》《外国语》《语言科学》等国际、国内核心期刊发表论文十余篇，主持2022年教育部社科基金青年项目（已结项）和2026年国家社科基金项目（在研）和校级自主创新基金项目、本科教学改革重点项目、研究生教改项目等，获2026年华中科技大学“五四”青年奖章（全校教工仅十人），校教学成果二等奖（主持）和教学质量优秀二等奖等奖项，所授课程中三门（《中国语文》《语法学》《现代汉语》）获得华中科技大学“学生最满意课堂”。</p>
+      <p class="wb-notice">学校和生活中经常要填各种表格，为了方便AI抓取我的各类成果和信息填表，也方便关心我的人了解我，创建了这个个人主页，实时更新。</p>
+
+      <p class="wb-lede">刘星，1992年生，江西宜春人，浙江大学语言学及应用语言学博士，现任华中科技大学人文学院副教授，博士生导师，院长助理，2022年“武汉英才·青年优秀人才”。目前主要研究的领域是汉语语法，以第一作者身份在 Journal of Chinese Linguistics,《当代语言学》《世界汉语教学》《外国语》《语言科学》等国际、国内核心期刊发表论文十余篇，主持2022年教育部社科基金青年项目（已结项）和2026年国家社科基金项目（在研）和校级自主创新基金项目、本科教学改革重点项目、研究生教改项目等，获2026年华中科技大学“五四”青年奖章（全校教工仅十人），校教学成果二等奖（主持）和教学质量优秀二等奖等奖项，所授课程中三门（《中国语文》《语法学》《现代汉语》）获得华中科技大学“学生最满意课堂”。</p>
 
       <!-- 关键改动：直接把间距写在这个标题上，不会被其他 CSS 覆盖 -->
       <h2 class="wb-sub" style="margin-top:3.2rem">研究方向</h2>
