@@ -2,6 +2,8 @@
      02 学术成果
      本文件只含 02 面板。05 荣誉奖励在 sections/honors.html，
      不要在本文件里再放一份，否则页面会出现两个「05 荣誉奖励」。
+     本次改动：研究论文取消方向分组，统一按年份降序排列；
+               每篇标题前新增关键词标签 .wb-kws。
      ============================================================ -->
 <style>
   /* ===== 履历板块通用样式（wb-*）：只依赖当前文字颜色，明暗主题通用 ===== */
@@ -12,6 +14,9 @@
     --wb-meta:#6f757c;
     --wb-key-bg:#1b3a57;
     --wb-key-fg:#ffffff;
+    /* 关键词标签：比期刊标签更淡，只作领域提示 */
+    --wb-kw-bg:rgba(120,125,132,.10);
+    --wb-kw-fg:#647580;
     /* 正文宋体：与 01 个人简介 / 06 学术故事正文同一字体栈 */
     --wb-serif:"Songti SC","Noto Serif CJK SC","Noto Serif SC",STSong,"SimSun",serif;
     grid-column:1 / -1;               /* 若 .content 是栅格，则横跨整行 */
@@ -30,7 +35,7 @@
     background:var(--wb-accent); border-radius:2px;
   }
 
-  /* 字号微调后换字体；标签、方向小标题、年份、节标题仍用无衬线/等宽，保住层级 */
+  /* 字号微调后换字体；标签、年份、节标题仍用无衬线/等宽，保住层级 */
   .wb-wrap .wb-title,
   .wb-wrap .wb-meta,
   .wb-wrap .wb-book-meta{font-family:var(--wb-serif);}
@@ -56,6 +61,18 @@
     font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
     font-size:.8rem; line-height:1.9; letter-spacing:.02em;
     color:var(--wb-accent); font-variant-numeric:tabular-nums;
+  }
+
+  /* 关键词标签：标题上方一行，小字淡底，与期刊标签区分 */
+  .wb-wrap .wb-kws{
+    display:flex; flex-wrap:wrap; gap:.3rem .4rem;
+    margin:0 0 .32rem;
+  }
+  .wb-wrap .wb-kws span{
+    display:inline-block; padding:.02rem .42rem;
+    font-size:.68rem; line-height:1.6; letter-spacing:.04em; white-space:nowrap;
+    color:var(--wb-kw-fg); background:var(--wb-kw-bg);
+    border-radius:3px;
   }
 
   .wb-wrap .wb-title{margin:0; font-size:.96rem; font-weight:500; line-height:1.7;}
@@ -107,6 +124,7 @@
       --wb-accent:#8fb6d6; --wb-accent-soft:rgba(143,182,214,.12);
       --wb-line:rgba(210,215,222,.18); --wb-meta:#98a1ab;
       --wb-key-bg:#8fb6d6; --wb-key-fg:#12212e;
+      --wb-kw-bg:rgba(190,205,220,.10); --wb-kw-fg:#98a1ab;
     }
     .wb-wrap .wb-note{color:#d9a35c;}
   }
@@ -140,20 +158,28 @@
         </li>
       </ul>
 
-      <h2 class="wb-sub">研究论文（点击链接内附件可下载原文）</h2>
-
-      <h3 class="wb-dir"><span>01</span>数与指称</h3>
+      <h2 class="wb-sub">研究论文（按年份排列，点击链接内附件可下载原文）</h2>
       <ul class="wb-list">
         <li>
           <span class="wb-year">2026</span>
           <div>
+            <p class="wb-kws"><span>数范畴</span><span>指称</span><span>汉英对比</span></p>
             <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/171503.htm#lwcg">从汉语弱论元名词看汉英光杆名词的数和指称</a></p>
             <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星、李娟鸿 ·《外国语》2026(5): 34–43</p>
           </div>
         </li>
         <li>
+          <span class="wb-year">2026</span>
+          <div>
+            <p class="wb-kws"><span>情态范畴</span><span>副词</span><span>国际中文教育</span></p>
+            <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/171259.htm#lwcg">现实—非现实范畴与汉语限定副词的内部分化——从“光”和“只”的差异谈起</a></p>
+            <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星、李娟鸿 ·《汉语学习》2026(3): 45–54</p>
+          </div>
+        </li>
+        <li>
           <span class="wb-year">2025</span>
           <div>
+            <p class="wb-kws"></p>
             <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/134849.htm#lwcg">孟加拉语的量词：类指和个体指之间的转换</a></p>
             <p class="wb-meta"><span class="wb-tag">译作</span>Dayal（耶鲁大学）著，刘星 译 · 载李旭平、程工 编著《亚洲语言的量词：描写与解释》第九章</p>
           </div>
@@ -161,6 +187,7 @@
         <li>
           <span class="wb-year">2024</span>
           <div>
+            <p class="wb-kws"><span>数范畴</span><span>赣语研究</span></p>
             <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112507.htm#lwcg">复数分裂与人称代词复数的类型</a></p>
             <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星 ·《语言科学》2024(4): 382–395</p>
           </div>
@@ -168,49 +195,23 @@
         <li>
           <span class="wb-year">2023</span>
           <div>
+            <p class="wb-kws"><span>赣语研究</span><span>数范畴</span><span>小称</span></p>
             <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112504.htm#lwcg">赣语宜春话小称来源的复数标记“唧”——兼谈小称、量词与复数标记的关系</a></p>
             <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星 ·《当代语言学》2023(3): 434–452</p>
           </div>
         </li>
         <li>
-          <span class="wb-year">2022</span>
-          <div>
-            <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112502.htm#lwcg">临夏话“们”的非复数用法及“们”的性质新探</a></p>
-            <p class="wb-meta"><span class="wb-tag">SSCI / A&amp;HCI</span>刘星、敏春芳 · Journal of Chinese Linguistics 2022(2): 509–531</p>
-          </div>
-        </li>
-      </ul>
-
-      <h3 class="wb-dir"><span>02</span>国际中文教育</h3>
-      <ul class="wb-list">
-        <li>
-          <span class="wb-year">2026</span>
-          <div>
-            <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/171259.htm#lwcg">现实—非现实范畴与汉语限定副词的内部分化——从“光”和“只”的差异谈起</a></p>
-            <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星、李娟鸿 ·《汉语学习》2026(3): 45–54</p>
-          </div>
-        </li>
-        <li>
           <span class="wb-year">2023</span>
           <div>
+            <p class="wb-kws"><span>交互主观性</span></p>
             <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112505.htm#lwcg">从交互性看评价句中程度副词与“的”“了”的共现问题</a></p>
             <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星、龚成龙 ·《世界汉语教学》2023(4): 492–504</p>
           </div>
         </li>
         <li>
-          <span class="wb-year">2021</span>
-          <div>
-            <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112500.htm#lwcg">重音与同位短语的两种类型</a></p>
-            <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星 ·《汉语学习》2021(3): 104–112</p>
-          </div>
-        </li>
-      </ul>
-
-      <h3 class="wb-dir"><span>03</span>方言与语言接触研究</h3>
-      <ul class="wb-list">
-        <li>
           <span class="wb-year">2023</span>
           <div>
+            <p class="wb-kws"><span>赣语研究</span></p>
             <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112506.htm#lwcg">赣语宜春话中句末“就是”的特殊用法及演变模式</a></p>
             <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星 ·《汉语史与汉藏语研究》2023(2): 247–265+297</p>
           </div>
@@ -218,6 +219,15 @@
         <li>
           <span class="wb-year">2022</span>
           <div>
+            <p class="wb-kws"><span>西北方言研究</span><span>数范畴</span><span>复数</span></p>
+            <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112502.htm#lwcg">临夏话“们”的非复数用法及“们”的性质新探</a></p>
+            <p class="wb-meta"><span class="wb-tag">SSCI / A&amp;HCI</span>刘星、敏春芳 · Journal of Chinese Linguistics 2022(2): 509–531</p>
+          </div>
+        </li>
+        <li>
+          <span class="wb-year">2022</span>
+          <div>
+            <p class="wb-kws"><span>时体范畴</span><span>赣语研究</span></p>
             <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112503.htm#lwcg">完成体表“最近将来”及其触发条件</a></p>
             <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星、周由 ·《语言研究集刊》2022(2): 324–339+458–459</p>
           </div>
@@ -225,6 +235,15 @@
         <li>
           <span class="wb-year">2021</span>
           <div>
+            <p class="wb-kws"><span>国际中文教育</span></p>
+            <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112500.htm#lwcg">重音与同位短语的两种类型</a></p>
+            <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星 ·《汉语学习》2021(3): 104–112</p>
+          </div>
+        </li>
+        <li>
+          <span class="wb-year">2021</span>
+          <div>
+            <p class="wb-kws"><span>西北方言研究</span><span>语言接触</span><span>形式语法</span></p>
             <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112501.htm#lwcg">生成语言学框架下的西北接触方言分析问题</a></p>
             <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星 ·《兰州大学学报（社会科学版）》2021(4): 150–160</p>
           </div>
