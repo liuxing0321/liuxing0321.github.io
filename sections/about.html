@@ -87,20 +87,6 @@
   .wb-wrap .wb-title{margin:0; font-size:.94rem; font-weight:500; line-height:1.65;}
   .wb-wrap .wb-meta{margin:.25rem 0 0; font-size:.82rem; line-height:1.65; color:var(--wb-meta);}
 
-  /* 联系方式：标签 + 值 */
-  .wb-wrap .wb-info{margin:0; padding:0; display:grid; gap:.45rem;}
-  .wb-wrap .wb-info > div{
-    display:grid; grid-template-columns:5rem minmax(0,1fr); gap:.9rem;
-    font-size:.9rem; line-height:1.8;
-  }
-  .wb-wrap .wb-info dt{color:var(--wb-meta); font-size:.85rem; letter-spacing:.02em;}
-  .wb-wrap .wb-info dd{margin:0;}
-  .wb-wrap .wb-info a{
-    color:var(--wb-accent); text-decoration:none;
-    border-bottom:1px solid var(--wb-accent-soft);
-    transition:border-color .18s ease;
-  }
-  .wb-wrap .wb-info a:hover{border-bottom-color:currentColor;}
 
   /* --- 新增：教育背景 / 工作经历 左右并排 --- */
   .wb-wrap .wb-cols{
@@ -136,7 +122,6 @@
     .wb-wrap .wb-list.timeline > li{grid-template-columns:7.2rem minmax(0,1fr); column-gap:.65rem;}
     .wb-wrap .wb-year{font-size:.74rem;}
     .wb-wrap .wb-lede{font-size:.96rem;}
-    .wb-wrap .wb-info > div{grid-template-columns:4.2rem minmax(0,1fr); gap:.6rem;}
   }
   /* 窄屏：两列回落为上下排列，列间距改为纵向间距 */
   @media (max-width:760px){
@@ -213,21 +198,6 @@
       <h2 class="wb-sub">科研与教学</h2>
       <p class="wb-text">研究涉及名词的数与指称、复数与量词、方言语法及语言交互性。论文发表于 Journal of Chinese Linguistics、《当代语言学》《世界汉语教学》《外国语》《语言科学》等期刊。项目、论文和著作详见“学术成果”，教学与奖励详见相应栏目。</p>
 
-      <h2 class="wb-sub">联系方式</h2>
-      <dl class="wb-info">
-        <div>
-          <dt>通信地址</dt>
-          <dd>湖北省武汉市洪山区珞喻路1037号东五楼319，华中科技大学人文学院</dd>
-        </div>
-        <div>
-          <dt>邮政编码</dt>
-          <dd>430074</dd>
-        </div>
-        <div>
-          <dt>邮箱</dt>
-          <dd>liuxing423abc@163.com</dd>
-        </div>
-      </dl>
     </section>
   </div>
 </section>
