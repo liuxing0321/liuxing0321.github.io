@@ -1,0 +1,52 @@
+<!-- 修改本文件即可更新导航；href 指向各独立页面。 -->
+<style>
+  [data-include="sections/navigation.html"] .brand,
+  [data-include="sections/navigation.html"] .brand span{
+    font-family:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",STSong,"SimSun",serif;
+  }
+  /* 搜索框 */
+  [data-include="sections/navigation.html"] .nav-search{position:relative; flex:none;}
+  [data-include="sections/navigation.html"] .nav-search input{
+    width:168px; padding:7px 11px; font:inherit; font-size:13px;
+    color:var(--ink); background:#fff; border:1px solid var(--line);
+    border-radius:5px; outline:none; transition:border-color .18s ease, width .18s ease;
+  }
+  [data-include="sections/navigation.html"] .nav-search input:focus{border-color:var(--accent); width:200px;}
+  [data-include="sections/navigation.html"] .nav-search-results{
+    position:absolute; right:0; top:calc(100% + 8px); z-index:30;
+    width:340px; max-height:380px; overflow:auto;
+    background:#fff; border:1px solid var(--line); border-radius:8px;
+    box-shadow:0 12px 32px rgba(25,50,68,.16); padding:6px;
+  }
+  [data-include="sections/navigation.html"] .nav-search-results[hidden]{display:none;}
+  [data-include="sections/navigation.html"] .nav-search-results a{
+    display:block; padding:8px 10px; border-radius:5px; text-decoration:none;
+    color:var(--ink); font-size:13.5px; line-height:1.5;
+  }
+  [data-include="sections/navigation.html"] .nav-search-results a:hover,
+  [data-include="sections/navigation.html"] .nav-search-results a:focus{background:var(--paper); color:var(--accent);}
+  [data-include="sections/navigation.html"] .nav-search-results .ns-meta{display:block; font-size:11px; color:var(--muted); margin-top:2px;}
+  [data-include="sections/navigation.html"] .nav-search-results .ns-empty{padding:10px; color:var(--muted); font-size:13px;}
+  @media (max-width:860px){
+    [data-include="sections/navigation.html"] .nav-search input{width:120px;}
+    [data-include="sections/navigation.html"] .nav-search input:focus{width:150px;}
+    [data-include="sections/navigation.html"] .nav-search-results{width:min(340px,88vw);}
+  }
+</style>
+<header class="top"><div class="top-inner">
+  <a class="brand" href="index.html">刘星 · 学术主页<span>LIU XING</span></a>
+  <nav aria-label="页面栏目">
+    <a href="index.html">首页</a>
+    <a href="about.html">个人简介</a>
+    <a href="research.html">学术方向与成果</a>
+    <a href="teaching.html">教学课程</a>
+    <a href="admissions.html">团队成员与招生</a>
+    <a href="honors.html">荣誉奖励</a>
+    <a href="story.html">学术故事</a>
+    <a href="activities.html">学术活动</a>
+  </nav>
+  <div class="nav-search">
+    <input type="search" id="siteSearch" placeholder="搜索本站…" aria-label="搜索本站" autocomplete="off">
+    <div class="nav-search-results" id="searchResults" hidden></div>
+  </div>
+</div></header>
