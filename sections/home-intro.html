@@ -42,15 +42,8 @@
     width:5px; height:5px; border-radius:50%; background:var(--hi-accent);
   }
   .home .courses small{color:var(--hi-muted); font-size:.8rem; font-family:system-ui,sans-serif;}
-  .home .info{margin:0; padding:0; display:grid; gap:8px;}
-  .home .info > div{display:grid; grid-template-columns:5rem minmax(0,1fr); gap:.9rem; font-size:.92rem; line-height:1.75;}
-  .home .info dt{color:var(--hi-muted); font-size:.86rem; letter-spacing:.02em;}
-  .home .info dd{margin:0; font-family:var(--hi-serif);}
-  .home .info a{color:var(--hi-accent); text-decoration:none; border-bottom:1px solid var(--hi-accent-soft);}
-  .home .info a:hover{border-bottom-color:currentColor;}
   @media (max-width:700px){
     .home .courses{grid-template-columns:minmax(0,1fr);}
-    .home .info > div{grid-template-columns:4.2rem minmax(0,1fr); gap:.6rem;}
   }
   @media (prefers-color-scheme:dark){
     .home{--hi-accent:#8fb6d6;--hi-accent-soft:rgba(143,182,214,.12);--hi-line:rgba(210,215,222,.18);--hi-muted:#98a1ab;}
@@ -82,12 +75,5 @@
     </ul>
   </div>
 
-  <div class="blk">
-    <h2 class="blk-h">联系方式</h2>
-    <dl class="info">
-      <div><dt>通信地址</dt><dd>湖北省武汉市洪山区珞喻路 1037 号东五楼 319，华中科技大学人文学院（430074）</dd></div>
-      <div><dt>电子邮箱</dt><dd>liuxing423abc@163.com</dd></div>
-      <div><dt>校方主页</dt><dd><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/index.htm" target="_blank" rel="noopener noreferrer">华中科技大学教师主页 ↗</a></dd></div>
-    </dl>
-  </div>
+
 </section>
