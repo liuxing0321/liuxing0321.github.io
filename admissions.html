@@ -1,130 +1,15 @@
-<!-- 修改本文件即可更新对应区域；请保留原有 id 和标签结构。 -->
-<section class="panel" id="admissions" aria-labelledby="title-admissions">
-  <style>
-  /* 黑白朱砂 · 方案 F：成员表与招生说明 */
-  #admissions .member-table td{font-family:var(--font-sans);}
-  #admissions .content p{
-    font-family:var(--font-sans);
-    font-size:14.2px; line-height:2; text-align:justify; color:#3F3D39;
-  }
-  #admissions .member-table{
-    width:100%;
-    border-collapse:collapse;
-    table-layout:fixed;
-    font-size:13.6px;
-    line-height:1.65;
-    margin:0.35rem 0 0;
-  }
-  #admissions .member-table col.col-name  { width:27%; }
-  #admissions .member-table col.col-major { width:40%; }
-  #admissions .member-table col.col-degree{ width:33%; }
-
-  #admissions .member-table thead th{
-    text-align:left;
-    font-weight:500;
-    font-size:10.5px;
-    letter-spacing:0.14em;
-    color:#96938C;
-    padding:0 0.7rem 0.55rem 0;
-    border-bottom:1px solid #121212;
-    white-space:nowrap;
-  }
-
-  #admissions .member-table td{
-    padding:0.68rem 0.7rem 0.68rem 0;
-    border-bottom:1px solid var(--line-soft,#E8E5DE);
-    vertical-align:baseline;
-    word-break:break-word;
-  }
-  #admissions .member-table td:first-child{font-weight:600; letter-spacing:0.02em; color:var(--ink);}
-  #admissions .member-table td:last-child{color:#6B6861; font-size:0.94em;}
-  #admissions .member-table .note{font-size:0.9em; color:#96938C; font-weight:400;}
-
-  #admissions .member-table tr.cohort th{
-    text-align:left;
-    padding:1.5rem 0 0.55rem;
-    font-family:var(--font-sans);
-    font-size:11.5px;
-    font-weight:600;
-    letter-spacing:0.14em;
-    border-bottom:1px solid var(--line,#DFDCD4);
-    color:var(--accent,#E2412F);
-  }
-  #admissions .member-table tr.cohort th::before{
-    content:"";
-    display:inline-block;
-    width:14px; height:1px;
-    margin-right:0.65em;
-    background:currentColor;
-    vertical-align:0.28em;
-  }
-
-  @media (max-width:640px){
-    #admissions .member-table{font-size:12.8px;}
-    #admissions .member-table col.col-name  { width:30%; }
-    #admissions .member-table col.col-major { width:38%; }
-    #admissions .member-table col.col-degree{ width:32%; }
-    #admissions .member-table td,
-    #admissions .member-table thead th{padding-right:0.45rem;}
-  }
-</style>
-
-  <div class="section-heading"><span>05</span><h2 id="title-admissions">团队成员与招生</h2></div>
-
-  <div class="content">
-    <section>
-      <h2>成员信息</h2>
-      <table class="member-table">
-        <colgroup>
-          <col class="col-name" />
-          <col class="col-major" />
-          <col class="col-degree" />
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col">姓名</th>
-            <th scope="col">专业</th>
-            <th scope="col">层次 / 去向</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="cohort"><th colspan="3" scope="colgroup">2026级</th></tr>
-          <tr><td>牛梓宁</td><td>国际中文教育</td><td>博士研究生</td></tr>
-          <tr><td>朱登伟</td><td>国际中文教育</td><td>硕士研究生</td></tr>
-          <tr><td>沙马木各<span class="note">（彝族）</span></td><td>国际中文教育</td><td>硕士研究生</td></tr>
-          <tr><td>陈宇歆</td><td>国际中文教育</td><td>硕士研究生</td></tr>
-
-          <tr class="cohort"><th colspan="3" scope="colgroup">2025级</th></tr>
-          <tr><td>王昊</td><td>语言学及应用语言学</td><td>硕士研究生</td></tr>
-          <tr><td>李景姗</td><td>语言学及应用语言学</td><td>硕士研究生</td></tr>
-          <tr><td>周子涵</td><td>语言学及应用语言学</td><td>硕士研究生</td></tr>
-          <tr><td>甘丹彤</td><td>语言学及应用语言学</td><td>硕士研究生</td></tr>
-          <tr><td>周莲</td><td>语言学及应用语言学</td><td>硕士研究生</td></tr>
-          <tr><td>赵月卓</td><td>国际中文教育</td><td>硕士研究生</td></tr>
-          <tr><td>肖婧璇</td><td>国际中文教育</td><td>硕士研究生</td></tr>
-          <tr><td>彭畅</td><td>国际中文教育</td><td>硕士研究生</td></tr>
-
-          <tr class="cohort"><th colspan="3" scope="colgroup">2024级</th></tr>
-          <tr><td>余佳玮</td><td>语言学及应用语言学</td><td>硕士研究生</td></tr>
-          <tr><td>苏元珺</td><td>语言学及应用语言学</td><td>硕士研究生</td></tr>
-          <tr><td>向宇涵</td><td>语言学及应用语言学</td><td>硕士研究生</td></tr>
-          <tr><td>房晓雪</td><td>国际中文教育</td><td>硕士研究生</td></tr>
-          <tr><td>杜广玉</td><td>国际中文教育</td><td>硕士研究生</td></tr>
-          <tr><td>陈思燊</td><td>国际中文教育</td><td>硕士研究生</td></tr>
-
-          <tr class="cohort"><th colspan="3" scope="colgroup">2023级</th></tr>
-          <tr><td>李娟鸿</td><td>语言学及应用语言学</td><td>硕士研究生<span class="note">（北京师范大学读博）</span></td></tr>
-          <tr><td>张李红</td><td>语言学及应用语言学</td><td>硕士研究生</td></tr>
-          <tr><td>彭瑞琪</td><td>国际中文教育</td><td>硕士研究生</td></tr>
-          <tr><td>黄劲</td><td>国际中文教育</td><td>硕士研究生</td></tr>
-          <tr><td>阮春龙<span class="note">（越南）</span></td><td>国际中文教育</td><td>硕士研究生</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section>
-      <h2>招生方向</h2>
-      <p>招收语言学及应用语言学专业学术博士和国际中文教育专业博士研究生（每年名额不确定，可提前联系），以及语言学及应用语言学学术硕士、国际中文教育专业硕士。对西北方言及肺部吸气音研究有兴趣的同学可关注相关研究。具体招生资格、计划和联系方法请以校方公告与<a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/more/2380104/jsjjgd/index.htm">教师个人简介</a>为准。</p>
-    </section>
-  </div>
-</section>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>团队成员与招生 | 刘星 · 华中科技大学</title>
+<meta http-equiv="refresh" content="0; url=teaching.html">
+<link rel="canonical" href="teaching.html">
+<meta name="robots" content="noindex">
+<script>location.replace('teaching.html' + location.hash);</script>
+</head>
+<body style="font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;background:#F7F6F2;color:#121212;padding:24px;line-height:1.8;font-size:14px;">
+<p>团队成员与招生已并入「教学与学生培养」页，正在跳转… 若未自动跳转，请点击 <a href="teaching.html">教学与学生培养</a>。</p>
+</body>
+</html>
