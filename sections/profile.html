@@ -83,9 +83,37 @@
     letter-spacing:.05em;
   }
 
+  .profile .email{
+    margin:16px 0 0;
+    font-family:var(--font-sans);
+    font-size:11.5px;
+    line-height:1.6;
+    letter-spacing:.02em;
+    color:var(--pf-muted);
+  }
+  .profile .email span{
+    display:block;
+    font-size:10px;
+    letter-spacing:.16em;
+    color:var(--pf-faint);
+    margin-bottom:3px;
+  }
+  .profile .email a{
+    color:var(--ink);
+    text-decoration:none;
+    border:0;
+    border-bottom:1px solid var(--pf-line);
+    padding-bottom:2px;
+    font-family:var(--font-label);
+    font-size:12px;
+    letter-spacing:.015em;
+    transition:color .18s ease,border-color .18s ease;
+  }
+  .profile .email a:hover{color:var(--pf-accent); border-bottom-color:currentColor;}
+
   .profile .source-link{
     display:inline-block;
-    margin-top:18px;
+    margin-top:12px;
     font-family:var(--font-sans);
     font-size:11.5px;
     letter-spacing:.06em;
@@ -124,8 +152,9 @@
     .profile .role{grid-column:2; font-size:12px;}
     .profile .uni{grid-column:2; margin:4px 0 0;}
     .profile .tags{grid-column:2; margin-top:10px; gap:4px 12px;}
+    .profile .email{grid-column:2; margin-top:10px;}
     .profile .source-link{grid-column:2; margin-top:10px; width:max-content;}
   }
 </style>
 
-<aside class="profile"><img class="photo" src="assets/images/liuxing.png" width="260" height="285" alt="刘星老师肖像"><h2 class="name">刘星</h2><p class="roman">LIU XING</p><p class="role">副教授 · 博士生导师</p><p class="role">硕士生导师</p><p class="uni">华中科技大学 · 人文学院</p><div class="tags"><span>汉语语法</span><span>方言研究</span><span>国际中文教育</span></div><a class="source-link" href="http://faculty.hust.edu.cn/liuxing123/zh_CN/index.htm" target="_blank" rel="noopener noreferrer">校方教师主页 ↗</a></aside>
+<aside class="profile"><img class="photo" src="assets/images/liuxing.png" width="260" height="285" alt="刘星老师肖像"><h2 class="name">刘星</h2><p class="roman">LIU XING</p><p class="role">副教授 · 博士生导师</p><p class="role">硕士生导师</p><p class="uni">华中科技大学 · 人文学院</p><div class="tags"><span>汉语语法</span><span>方言研究</span><span>国际中文教育</span></div><p class="email"><span>电子邮箱</span><a href="mailto:liuxing423abc@163.com">liuxing423abc@163.com</a></p><a class="source-link" href="http://faculty.hust.edu.cn/liuxing123/zh_CN/index.htm" target="_blank" rel="noopener noreferrer">校方教师主页 ↗</a></aside>
