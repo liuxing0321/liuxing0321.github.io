@@ -1,0 +1,79 @@
+<!-- 首页四项简介：内容摘自 sections/about.html、teaching.html、profile.html，仅为首页导读；详细内容见各栏目页。 -->
+<style>
+  .home{
+    --hi-accent:#9E4630;
+    --hi-accent-soft:rgba(158,70,48,.08);
+    --hi-line:rgba(140,110,80,.22);
+    --hi-muted:#7B6F62;
+    --hi-serif:var(--font-song,"Songti SC","STSong","SimSun",serif);
+    margin-top:26px;
+  }
+  .home .blk{margin:0 0 34px;}
+  .home .blk-h{
+    display:flex; align-items:center; gap:.55rem;
+    margin:0 0 12px; padding-bottom:8px;
+    font-family:var(--font-kai,"Kaiti SC","STKaiti","KaiTi",serif);
+    font-size:1.1rem; font-weight:600; letter-spacing:.08em; line-height:1.4;
+    color:var(--ink);
+    border-bottom:1px solid var(--hi-line);
+  }
+  .home .blk-h::before{content:""; width:3px; height:1.05em; background:var(--hi-accent); border-radius:2px;}
+  .home .lede{
+    margin:0; font-family:var(--hi-serif);
+    font-size:1.02rem; line-height:1.95; letter-spacing:.01em;
+    text-align:justify; text-justify:inter-ideograph; text-wrap:pretty;
+  }
+  .home .lede a{color:var(--hi-accent); text-decoration:none; border-bottom:1px solid var(--hi-accent-soft);}
+  .home .lede a:hover{border-bottom-color:currentColor;}
+  .home .tags{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:9px;}
+  .home .tags li{
+    font-family:var(--hi-serif); font-size:.92rem; line-height:1.6;
+    padding:6px 13px; background:var(--hi-accent-soft);
+    border:1px solid var(--hi-line); border-radius:4px;
+  }
+  .home .courses{
+    margin:0; padding:0; list-style:none;
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px 22px;
+  }
+  .home .courses li{
+    font-family:var(--hi-serif); font-size:.95rem; line-height:1.75;
+    padding-left:15px; position:relative;
+  }
+  .home .courses li::before{
+    content:""; position:absolute; left:0; top:.72em;
+    width:5px; height:5px; border-radius:50%; background:var(--hi-accent);
+  }
+  .home .courses small{color:var(--hi-muted); font-size:.8rem; font-family:var(--hi-serif);}
+  @media (max-width:700px){
+    .home .courses{grid-template-columns:minmax(0,1fr);}
+  }
+  @media (prefers-color-scheme:dark){
+    .home{--hi-accent:#D9A57E;--hi-accent-soft:rgba(217,165,126,.12);--hi-line:rgba(230,215,195,.18);--hi-muted:#A8967F;}
+  }
+</style>
+
+<section class="home" aria-label="首页简介">
+  <div class="blk">
+    <h2 class="blk-h">个人简介</h2>
+    <p class="lede">刘星，1992 年生，江西宜春人，浙江大学语言学及应用语言学博士，现任华中科技大学人文学院副教授、博士生导师、院长助理，2022 年“武汉英才·青年优秀人才”。主要从事汉语语法研究，以第一作者身份在 <em>Journal of Chinese Linguistics</em>、《当代语言学》《世界汉语教学》《外国语》《语言科学》等期刊发表论文十余篇。完整履历与成果请见<a href="about.html">个人简介</a>与<a href="research.html">学术成果</a>。</p>
+  </div>
+
+  <div class="blk">
+    <h2 class="blk-h">研究方向</h2>
+    <ul class="tags">
+      <li>形式语言学与类型学框架下的普通话与方言研究</li>
+      <li>语言接触研究，关注西北方言</li>
+      <li>国际中文教育</li>
+    </ul>
+  </div>
+
+  <div class="blk">
+    <h2 class="blk-h">教授课程</h2>
+    <ul class="courses">
+      <li>中国语文 <small>学生最满意课堂 · 2022</small></li>
+      <li>语法学 <small>学生最满意课堂 · 2023</small></li>
+      <li>现代汉语 <small>学生最满意课堂 · 2024</small></li>
+      <li>中国语言的传统、当下与未来</li>
+    </ul>
+  </div>
+</section>

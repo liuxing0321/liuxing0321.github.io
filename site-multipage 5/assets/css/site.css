@@ -1,0 +1,129 @@
+/* ============================================================
+   站点主样式：暖宣纸配色 + 学人楷韵字体体系
+   - 色板：宣纸底 #F6EFE2 / 暖白面板 #FFFCF5 / 墨褐正文 #2B2520 / 赭红点缀 #9E4630
+   - 字体：标题楷体（Kai）+ 正文宋体（Song）+ 西文旧式衬线（Iowan Old Style / Palatino）
+   - 全部为系统自带字体，不下载任何字体文件，国内秒开
+   ============================================================ */
+:root{
+  /* --- 暖色板 --- */
+  --ink:#2B2520;
+  --muted:#7B6F62;
+  --line:#E6D8C4;
+  --accent:#9E4630;
+  --accent-hover:#7F3322;
+  --gold:#B08A52;
+  --paper:#F6EFE2;
+  --card:#FFFCF5;
+
+  /* --- 字体栈：改这三行即可全站换字体 --- */
+  /* 标题/题记：西文旧式衬线 + 中文楷体 */
+  --font-kai:"Iowan Old Style","Palatino Linotype","Book Antiqua","Kaiti SC","STKaiti","KaiTi","BiauKai","AR PL UKai CN","Songti SC","STSong","Noto Serif CJK SC","Noto Serif SC","SimSun",serif;
+  /* 正文：西文旧式衬线 + 中文宋体 */
+  --font-song:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,"Songti SC","STSong","Noto Serif CJK SC","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  /* 西文点缀 / 数字 */
+  --font-latin:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--font-song);font-size:16px;line-height:1.9;letter-spacing:.012em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+::selection{background:#EFD8C5;color:#2B2520}
+a{color:var(--accent);text-underline-offset:4px}
+a:hover{color:var(--accent-hover)}
+a:focus-visible{outline:3px solid #C69A5E;outline-offset:4px}
+
+/* --- 顶部导航 --- */
+.top{position:sticky;top:0;z-index:10;background:rgba(255,252,245,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-inner{max-width:1240px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 30px}
+.brand{text-decoration:none;font-family:var(--font-kai);font-weight:600;font-size:21px;letter-spacing:.08em;color:var(--ink);white-space:nowrap}
+.brand span{font-family:var(--font-latin);font-weight:400;color:var(--muted);font-size:11.5px;letter-spacing:.26em;margin-left:14px}
+nav{display:flex;gap:24px;overflow-x:auto;white-space:nowrap}
+nav a{text-decoration:none;color:#6A5D50;font-family:var(--font-song);font-size:14.5px;letter-spacing:.05em;transition:color .18s ease}
+nav a:hover,nav a[aria-current]{color:var(--accent)}
+
+/* --- 页面骨架：侧栏 + 正文 --- */
+.shell{max-width:1240px;margin:48px auto 76px;padding:0 30px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:46px}
+.profile{align-self:start;position:sticky;top:110px}
+.photo{width:100%;height:285px;object-fit:cover;object-position:top;border-radius:4px;background:#E7DCCB}
+.name{font-size:32px;letter-spacing:6px;margin:18px 0 0}
+.roman{font-family:var(--font-latin);font-size:11.5px;letter-spacing:.3em;color:var(--muted);margin:0 0 16px}
+.role{margin:0;font-size:15px;letter-spacing:.03em}
+.uni{font-size:14px;color:var(--muted);margin:10px 0 22px;letter-spacing:.03em}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font-size:12px;padding:3px 9px;background:#F3EADB;color:#7A5A43;border-radius:3px;letter-spacing:.04em}
+.contact{border-top:1px solid var(--line);margin-top:24px;padding-top:18px;font-size:13px;color:var(--muted)}
+.contact p{margin:5px 0}
+.source-link{display:inline-block;margin-top:14px;text-decoration:none;border-bottom:1px solid var(--accent);font-size:13px;letter-spacing:.04em}
+
+/* --- 首页横幅（无背景图时的兜底样式，实际以 hero.html 为准） --- */
+.hero{padding:35px 40px;background:#2E2119;color:#FFF7EA;margin-bottom:26px;border-radius:5px;position:relative;overflow:hidden}
+.eyebrow{font-family:var(--font-latin);font-size:11px;letter-spacing:3px;color:#E7CDA4}
+.hero h1{font-family:var(--font-kai);font-size:31px;font-weight:600;margin:14px 0;letter-spacing:.06em}
+.hero p{margin:0;max-width:570px;color:#EFE1CC;font-size:15px}
+.hero .bar{width:45px;height:2px;background:#D6A567;margin:23px 0}
+
+/* --- 内容面板 --- */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:5px;margin-bottom:24px;padding:32px 40px}
+.section-heading{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:24px}
+.section-heading span{font-family:var(--font-latin);font-style:italic;font-weight:400;font-size:20px;color:var(--accent);letter-spacing:.02em;font-variant-numeric:oldstyle-nums}
+.section-heading h2{font-family:var(--font-kai);font-size:24px;font-weight:600;letter-spacing:.08em;margin:0;color:var(--ink)}
+.content h2{font-family:var(--font-kai);font-size:18.5px;font-weight:600;letter-spacing:.05em;margin:28px 0 12px;padding-left:12px;border-left:3px solid var(--gold)}
+.content p{margin:12px 0}
+.content ul,.content ol{padding-left:24px}
+.content li{padding-left:4px;margin:12px 0}
+.content li a{color:var(--ink);text-decoration:none}
+.content li a:hover{color:var(--accent);text-decoration:underline}
+.content section{margin:0 0 30px}
+.content section:last-child{margin-bottom:0}
+.content>p:last-child{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:26px 24px;text-align:center;font-size:12px;color:var(--muted);letter-spacing:.04em}
+.back{display:inline-block;margin-left:15px}
+@media(max-width:1000px){
+  .brand span{display:none}
+  .top-inner{gap:20px}
+  nav{gap:17px}
+  .shell{gap:27px;grid-template-columns:220px minmax(0,1fr)}
+  .photo{height:250px}
+  .panel{padding:26px}
+  .hero{padding:29px}
+  .hero h1{font-size:26px}
+}
+@media(max-width:740px){
+  .top-inner{display:block;padding:12px 20px}
+  .brand{font-size:18px}
+  nav{margin-top:7px;padding-bottom:4px}
+  .shell{display:block;margin-top:25px;padding:0 18px}
+  .profile{position:static;display:grid;grid-template-columns:110px minmax(0,1fr);gap:0 20px;margin-bottom:28px}
+  .photo{width:110px;height:145px;grid-column:1;grid-row:1/7}
+  .name{font-size:26px;margin-top:0;letter-spacing:4px}
+  .roman{margin-bottom:5px}
+  .role,.uni{font-size:13px;margin:0}
+  .tags{grid-column:1/-1;margin-top:16px}
+  .contact{grid-column:1/-1;margin-top:15px;padding-top:12px}
+  .source-link{grid-column:1/-1;margin-top:7px;width:max-content}
+  .panel{padding:24px 20px}
+  .hero{padding:27px 24px}
+  .hero h1{font-size:24px}
+  .hero p{font-size:14px}
+  .content{font-size:15px}
+  .section-heading{margin-bottom:18px}
+  .section-heading h2{font-size:21px}
+  .section-heading span{font-size:18px}
+  html{scroll-padding-top:115px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* --- 加载 / 出错提示 --- */
+.loading-note{color:var(--muted);font-size:14px}
+.load-error{padding:18px;border:1px solid #D4A35B;background:#FFF8EC;border-radius:4px}
+.load-error button{cursor:pointer;background:var(--ink);color:#FFF8EC;padding:7px 14px;border:0;font:inherit;border-radius:3px}
+
+/* --- 跨页引入的固定定位 --- */
+[data-include="sections/profile.html"]{align-self:start;position:sticky;top:110px}
+[data-include="sections/profile.html"] .profile{position:static}
+[data-include="sections/navigation.html"]{position:sticky;top:0;z-index:10}
+[data-include="sections/navigation.html"] .top{position:static}
+@media(max-width:740px){[data-include="sections/profile.html"]{position:static}}
