@@ -1,26 +1,278 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="刘星的科研项目、研究论文、学术著作、教学项目与学术故事。">
-<title>学术方向与成果 | 刘星 · 华中科技大学</title>
-<link rel="stylesheet" href="assets/css/site.css">
-<script src="assets/js/site.js" defer></script>
-<script src="assets/js/search-index.js" defer></script>
-<script src="assets/js/search.js" defer></script>
-</head>
-<body id="top">
-<noscript><p class="load-error">请开启 JavaScript 以加载栏目内容。</p></noscript>
-<div data-include="sections/navigation.html" aria-busy="true"><p class="loading-note" role="status">正在加载…</p></div>
-<div class="shell">
-  <div data-include="sections/profile.html" aria-busy="true"><p class="loading-note" role="status">正在加载…</p></div>
-  <main>
-    <div data-include="sections/research.html" aria-busy="true"><p class="loading-note" role="status">正在加载…</p></div>
-    <div data-include="sections/resources.html" aria-busy="true"><p class="loading-note" role="status">正在加载…</p></div>
-  </main>
-</div>
-<div data-include="sections/footer.html" aria-busy="true"><p class="loading-note" role="status">正在加载…</p></div>
-<script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-</body>
-</html>
+<!-- ============================================================
+     02 学术成果
+     本文件只含 02 面板。05 荣誉奖励在 sections/honors.html，
+     不要在本文件里再放一份，否则页面会出现两个「05 荣誉奖励」。
+     本次改动：研究论文取消方向分组，统一按年份降序排列；
+               每篇标题前新增关键词标签 .wb-kws。
+     ============================================================ -->
+<style>
+  /* ===== 履历板块通用样式（wb-*）：黑白朱砂 · 方案 F ===== */
+  .wb-wrap{
+    --wb-accent:#E2412F;
+    --wb-accent-soft:rgba(226,65,47,.055);
+    --wb-line:#DFDCD4;
+    --wb-line-soft:#E8E5DE;
+    --wb-meta:#6B6861;
+    --wb-faint:#96938C;
+    --wb-key-bg:#121212;
+    --wb-key-fg:#F7F6F2;
+    --wb-kw-bg:transparent;
+    --wb-kw-fg:#96938C;
+    --wb-serif:var(--font-sans);
+    grid-column:1 / -1;
+    width:100%;
+  }
+
+  .wb-wrap .wb-sub{
+    display:block;
+    margin:2.8rem 0 1rem; padding:0 0 .55rem;
+    font-family:var(--font-sans);
+    font-size:13.5px; font-weight:600; letter-spacing:.12em; line-height:1.5;
+    color:var(--ink);
+    border-bottom:1px solid var(--wb-line);
+  }
+  .wb-wrap > .wb-sub:first-of-type{margin-top:0;}
+
+  /* 研究自述：科研项目之前的一段引入，左侧朱砂线，无底色 */
+  .wb-wrap .wb-intro{
+    margin:0 0 2.2rem; padding:.1rem 0 .1rem 1.2rem;
+    border-left:2px solid var(--wb-accent);
+    border-radius:0;
+    background:transparent;
+    font-family:var(--font-sans);
+    font-size:14.2px; line-height:2.05; letter-spacing:.012em;
+    text-align:justify; text-justify:inter-ideograph;
+    color:#2A2825;
+  }
+
+  .wb-wrap .wb-dir{
+    display:flex; align-items:baseline; gap:.5rem;
+    margin:1.5rem 0 .2rem; font-size:.94rem; font-weight:600; letter-spacing:.04em;
+  }
+  .wb-wrap .wb-dir span{
+    font-family:var(--font-label);
+    font-style:normal;
+    font-size:10px; letter-spacing:.12em; color:var(--wb-accent); opacity:1;
+  }
+
+  .wb-wrap .wb-list{list-style:none; margin:0; padding:0;}
+  .wb-wrap .wb-list > li{
+    display:grid; grid-template-columns:4.2rem minmax(0,1fr);
+    column-gap:.9rem; padding:.78rem 0; border-bottom:1px solid var(--wb-line-soft);
+  }
+  .wb-wrap .wb-list > li:last-child{border-bottom:none;}
+  .wb-wrap .wb-list.flow > li{grid-template-columns:minmax(0,1fr); padding:.85rem 0;}
+
+  .wb-wrap .wb-year{
+    font-family:var(--font-label);
+    font-size:.8rem; line-height:1.9; letter-spacing:.04em;
+    color:var(--wb-accent); font-variant-numeric:tabular-nums; font-weight:500;
+  }
+
+  /* 关键词：无底色小字，排在标题上方 */
+  .wb-wrap .wb-kws{
+    display:flex; flex-wrap:wrap; gap:.1rem .55rem;
+    margin:0 0 .3rem;
+  }
+  .wb-wrap .wb-kws span{
+    display:inline-block; padding:0;
+    font-size:10.5px; line-height:1.7; letter-spacing:.06em; white-space:nowrap;
+    color:var(--wb-kw-fg); background:transparent; border-radius:0;
+  }
+  .wb-wrap .wb-kws span::before{
+    content:"#"; margin-right:.18em; color:var(--wb-accent); opacity:.75;
+  }
+
+  .wb-wrap .wb-title{margin:0; font-size:15px; font-weight:500; line-height:1.7; color:var(--ink);}
+  .wb-wrap .wb-title a{
+    color:inherit; text-decoration:none; border-bottom:1px solid transparent;
+    transition:color .18s ease, border-color .18s ease;
+  }
+  .wb-wrap .wb-title a:hover,
+  .wb-wrap .wb-title a:focus-visible{color:var(--wb-accent); border-bottom-color:currentColor;}
+
+  .wb-wrap .wb-meta{margin:.3rem 0 0; font-size:12.5px; line-height:1.75; color:var(--wb-meta);}
+
+  .wb-wrap .wb-tag{
+    display:inline-block; margin-right:.5rem; padding:.05rem .42rem .08rem;
+    font-size:10.5px; line-height:1.6; letter-spacing:.06em; white-space:nowrap;
+    color:var(--wb-accent); background:transparent;
+    border:1px solid rgba(226,65,47,.38); border-radius:0; vertical-align:.06em;
+  }
+  .wb-wrap .wb-tag--key{color:var(--wb-key-fg); background:var(--wb-key-bg); border-color:var(--wb-key-bg);}
+
+  .wb-wrap .wb-book{
+    padding:1rem 1.2rem; border:1px solid var(--ink);
+    background:transparent; border-radius:0;
+  }
+  .wb-wrap .wb-book-title{
+    margin:0; font-size:15px; font-weight:600; line-height:1.65; letter-spacing:.015em;
+    font-family:var(--font-sans);
+  }
+  .wb-wrap .wb-book-title a{
+    color:inherit; text-decoration:none; border-bottom:1px solid transparent;
+    transition:color .18s ease, border-color .18s ease;
+  }
+  .wb-wrap .wb-book-title a:hover,
+  .wb-wrap .wb-book-title a:focus-visible{color:var(--wb-accent); border-bottom-color:currentColor;}
+  .wb-wrap .wb-book-meta{margin:.45rem 0 0; font-size:12.5px; color:var(--wb-meta);}
+
+  /* 行内备注：比正文小一号，浅灰，不抢眼 */
+  .wb-wrap .wb-note{
+    font-size:.84em; font-weight:400;
+    color:var(--wb-faint);
+  }
+
+  @media (max-width:560px){
+    .wb-wrap .wb-list > li{grid-template-columns:3.4rem minmax(0,1fr); column-gap:.65rem;}
+    .wb-wrap .wb-title{font-size:14.4px;}
+    .wb-wrap .wb-intro{font-size:13.8px; padding-left:1rem; margin-bottom:1.8rem;}
+  }
+</style>
+
+
+<!-- ============================ 02 学术方向与成果 ============================ -->
+<section class="panel" id="research" aria-labelledby="title-research">
+  <div class="section-heading"><span>02</span><h2 id="title-research">学术方向与成果</h2></div>
+
+  <div class="content">
+    <section class="wb-wrap">
+
+      <p class="wb-intro">2014年，我在兰州大学接受硕士阶段训练，导师早期从事敦煌文献和汉语史研究，后期深耕西北地区语言接触，在此期间，跟随导师赴多地进行方言调查，研究生毕业论文将西北方言与元白话进行对比，论证西北甘青方言是汉语与阿尔泰语接触的产物，是元代语言接触在当代方言中的映射，西北方言可以算是元白话的“活化石”。博士阶段，转向现代汉语语法研究，跟随李旭平教授在形式语言学（语义学）的框架下研究复数的语义，博士毕业论文以我的母语赣语宜春话中的四个复数标记为代表，讨论复数内部的多样性和统一性，得出了以指称作为分类标准的复数类型。在研究过程中，注意到评价性形态与指称和复数的关系，毕业后，依此为话题成功申报教育部项目，教育部项目结束后，在评价性形态的基础上，结合西北方言中的吸气音，进一步申报国家社科基金项目，研究评价性形态的特殊表达。因此，我的研究话题逐步扩展：复数到指称到评价性范畴，这三者相互关联，又从语义到语用，从句法树的低位到高位，都非常有趣。针对以上话题，我关注普通话、赣方言和西北方言，未来我将更多着眼于AI暂时做不了的研究，即方言学研究，期待形成自己的特色与标签。</p>
+
+      <h2 class="wb-sub">科研项目</h2>
+      <ul class="wb-list flow">
+        <li>
+          <p class="wb-title">中国境内肺部吸气音的分布功能及其扩散融合机制研究<span class="wb-note">（我真的没有改行做语音啊哈哈哈哈，这是一个“语音-语法”界面的研究，超好玩的，学术故事部分有详细介绍）</span></p>
+          <p class="wb-meta"><span class="wb-tag wb-tag--key">国家社科基金青年项目</span>2026年 · 26CYY140 · 在研</p>
+        </li>
+        <li>
+          <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/kyxm/2380110/content/11054.htm#kyxm">跨语言视野下评价性范畴与数、指称的关系研究</a></p>
+          <p class="wb-meta"><span class="wb-tag">教育部社科基金青年项目</span>2022年 · 22YJC740050 · 已结项</p>
+        </li>
+        <li>
+          <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/kyxm/2380110/content/11823.htm#kyxm">语言接触视域下鄂湘赣边界方言语法的深度调查与研究</a></p>
+          <p class="wb-meta"><span class="wb-tag">自主创新研究基金（人文社科）</span>华中科技大学 · 2023WKYXQN048· 已结项</p>
+        </li>
+        <li>
+          <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/kyxm/2380110/content/10527.htm#kyxm">华中科技大学“国家语言文字推广基地”对口支援云南省普通话培训用书编制</a></p>
+          <p class="wb-meta"><span class="wb-tag">自主创新研究基金（人文社科）</span>华中科技大学·2022WKYXQN0022· 已结项</p>
+        </li>
+      </ul>
+
+      <h2 class="wb-sub">研究论文（按年份排列，点击链接内附件可下载原文）</h2>
+      <ul class="wb-list">
+        <li>
+          <span class="wb-year">2026</span>
+          <div>
+            <p class="wb-kws"><span>数范畴</span><span>指称</span><span>汉英对比</span></p>
+            <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/171503.htm#lwcg">从汉语弱论元名词看汉英光杆名词的数和指称</a></p>
+            <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星、李娟鸿 ·《外国语》2026(5): 34–43</p>
+          </div>
+        </li>
+        <li>
+          <span class="wb-year">2026</span>
+          <div>
+            <p class="wb-kws"><span>情态范畴</span><span>副词</span><span>国际中文教育</span></p>
+            <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/171259.htm#lwcg">现实—非现实范畴与汉语限定副词的内部分化——从“光”和“只”的差异谈起</a></p>
+            <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星、李娟鸿 ·《汉语学习》2026(3): 45–54</p>
+          </div>
+        </li>
+        <li>
+          <span class="wb-year">2025</span>
+          <div>
+            <p class="wb-kws"><span>量词</span><span>指称</span><span>语言类型学</span></p>
+            <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/134849.htm#lwcg">孟加拉语的量词：类指和个体指之间的转换</a></p>
+            <p class="wb-meta"><span class="wb-tag">译作</span>Dayal（耶鲁大学）著，刘星 译 · 载李旭平、程工 编著《亚洲语言的量词：描写与解释》第九章</p>
+          </div>
+        </li>
+        <li>
+          <span class="wb-year">2024</span>
+          <div>
+            <p class="wb-kws"><span>数范畴</span><span>人称代词</span><span>语言类型学</span></p>
+            <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112507.htm#lwcg">复数分裂与人称代词复数的类型</a></p>
+            <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星 ·《语言科学》2024(4): 382–395</p>
+          </div>
+        </li>
+        <li>
+          <span class="wb-year">2023</span>
+          <div>
+            <p class="wb-kws"><span>赣语研究</span><span>数范畴</span><span>小称</span></p>
+            <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112504.htm#lwcg">赣语宜春话小称来源的复数标记“唧”——兼谈小称、量词与复数标记的关系</a></p>
+            <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星 ·《当代语言学》2023(3): 434–452</p>
+          </div>
+        </li>
+        <li>
+          <span class="wb-year">2023</span>
+          <div>
+            <p class="wb-kws"><span>交互主观性</span><span>副词</span><span>句法</span></p>
+            <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112505.htm#lwcg">从交互性看评价句中程度副词与“的”“了”的共现问题</a></p>
+            <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星、龚成龙 ·《世界汉语教学》2023(4): 492–504</p>
+          </div>
+        </li>
+        <li>
+          <span class="wb-year">2023</span>
+          <div>
+            <p class="wb-kws"><span>赣语研究</span><span>语法化</span><span>句末助词</span></p>
+            <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112506.htm#lwcg">赣语宜春话中句末“就是”的特殊用法及演变模式</a></p>
+            <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星 ·《汉语史与汉藏语研究》2023(2): 247–265+297</p>
+          </div>
+        </li>
+        <li>
+          <span class="wb-year">2022</span>
+          <div>
+            <p class="wb-kws"><span>西北方言研究</span><span>数范畴</span><span>复数标记</span></p>
+            <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112502.htm#lwcg">临夏话“们”的非复数用法及“们”的性质新探</a></p>
+            <p class="wb-meta"><span class="wb-tag">SSCI / A&amp;HCI</span>刘星、敏春芳 · Journal of Chinese Linguistics 2022(2): 509–531</p>
+          </div>
+        </li>
+        <li>
+          <span class="wb-year">2022</span>
+          <div>
+            <p class="wb-kws"><span>时体范畴</span><span>方言语法</span></p>
+            <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112503.htm#lwcg">完成体表“最近将来”及其触发条件</a></p>
+            <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星、周由 ·《语言研究集刊》2022(2): 324–339+458–459</p>
+          </div>
+        </li>
+        <li>
+          <span class="wb-year">2021</span>
+          <div>
+            <p class="wb-kws"><span>韵律语法</span><span>短语结构</span><span>国际中文教育</span></p>
+            <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112500.htm#lwcg">重音与同位短语的两种类型</a></p>
+            <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星 ·《汉语学习》2021(3): 104–112</p>
+          </div>
+        </li>
+        <li>
+          <span class="wb-year">2021</span>
+          <div>
+            <p class="wb-kws"><span>西北方言研究</span><span>语言接触</span><span>形式语法</span></p>
+            <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112501.htm#lwcg">生成语言学框架下的西北接触方言分析问题</a></p>
+            <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星 ·《兰州大学学报（社会科学版）》2021(4): 150–160</p>
+          </div>
+        </li>
+      </ul>
+
+      <h2 class="wb-sub">学术著作</h2>
+      <div class="wb-book">
+        <p class="wb-book-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/zzcg/2380109/content/7245.htm#zzcg">复数的多样性与统一性——基于赣语宜春话的个案研究</a></p>
+        <p class="wb-book-meta"><span class="wb-tag">专著</span>中国社会科学出版社 · 北京</p>
+      </div>
+
+      <h2 class="wb-sub">教学项目</h2>
+      <ul class="wb-list flow">
+        <li>
+          <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/kyxm/2380110/content/14611.htm#kyxm">AI融入文化素质教育课程教学全过程的探索与实践——以“中国语言的传统当下与未来”为例</a></p>
+          <p class="wb-meta"><span class="wb-tag">本科教改重点项目</span>华中科技大学</p>
+        </li>
+        <li>
+          <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/kyxm/2380110/content/12676.htm#kyxm">研究生公共课《中国语文》教学研究</a></p>
+          <p class="wb-meta"><span class="wb-tag">研究生教改项目</span>华中科技大学 · 2025WT001</p>
+        </li>
+        <li>
+          <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/kyxm/2380110/content/11824.htm#kyxm">“思政+知识+能力”目标下《中国语文》通识课语言板块建设路径研究</a></p>
+          <p class="wb-meta"><span class="wb-tag">本科生教改项目</span>华中科技大学</p>
+        </li>
+      </ul>
+    </section>
+  </div>
+</section>
