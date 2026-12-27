@@ -1,23 +1,23 @@
 <!-- 首页四项简介：内容摘自 sections/about.html、teaching.html、profile.html，仅为首页导读；详细内容见各栏目页。 -->
 <style>
   .home{
-    --hi-accent:#9E4630;
-    --hi-accent-soft:rgba(158,70,48,.08);
-    --hi-line:rgba(140,110,80,.22);
-    --hi-muted:#7B6F62;
-    --hi-serif:var(--font-song,"Songti SC","STSong","SimSun",serif);
+    --hi-accent:#E2412F;
+    --hi-accent-soft:rgba(226,65,47,.055);
+    --hi-line:#DFDCD4;
+    --hi-muted:#6B6861;
+    --hi-serif:var(--font-sans);
     margin-top:26px;
   }
   .home .blk{margin:0 0 34px;}
   .home .blk-h{
     display:flex; align-items:center; gap:.55rem;
     margin:0 0 12px; padding-bottom:8px;
-    font-family:var(--font-kai,"Kaiti SC","STKaiti","KaiTi",serif);
-    font-size:1.1rem; font-weight:600; letter-spacing:.08em; line-height:1.4;
+    font-family:var(--font-sans);
+    font-size:13.5px; font-weight:600; letter-spacing:.12em; line-height:1.4;
     color:var(--ink);
     border-bottom:1px solid var(--hi-line);
   }
-  .home .blk-h::before{content:""; width:3px; height:1.05em; background:var(--hi-accent); border-radius:2px;}
+  .home .blk-h::before{content:""; width:14px; height:1px; background:var(--hi-accent);}
   .home .lede{
     margin:0; font-family:var(--hi-serif);
     font-size:1.02rem; line-height:1.95; letter-spacing:.01em;
@@ -29,7 +29,7 @@
   .home .tags li{
     font-family:var(--hi-serif); font-size:.92rem; line-height:1.6;
     padding:6px 13px; background:var(--hi-accent-soft);
-    border:1px solid var(--hi-line); border-radius:4px;
+    border:1px solid var(--hi-line); border-radius:0;
   }
   .home .courses{
     margin:0; padding:0; list-style:none;
@@ -46,9 +46,6 @@
   .home .courses small{color:var(--hi-muted); font-size:.8rem; font-family:var(--hi-serif);}
   @media (max-width:700px){
     .home .courses{grid-template-columns:minmax(0,1fr);}
-  }
-  @media (prefers-color-scheme:dark){
-    .home{--hi-accent:#D9A57E;--hi-accent-soft:rgba(217,165,126,.12);--hi-line:rgba(230,215,195,.18);--hi-muted:#A8967F;}
   }
 </style>
 

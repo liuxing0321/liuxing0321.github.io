@@ -5,110 +5,111 @@
   <div class="content">
     <section class="tc-wrap">
       <style>
-        /* ===== 04 教学与学生培养：课程卡片 + 培养工作，仅作用于本面板 ===== */
-        .tc-wrap{
-          --tc-line:#E6D8C4;
-          --tc-muted:#7B6F62;
-          --tc-accent:#9E4630;
-          --tc-accent-soft:rgba(158,70,48,.09);
-          --tc-grey-soft:rgba(140,110,80,.10);
-          /* 正文宋体 + 西文旧式衬线 */
-          --tc-serif:var(--font-song,"Songti SC","STSong","SimSun",serif);
-          grid-column:1 / -1;
-          width:100%;
-        }
+  /* ===== 04 教学与学生培养：黑白朱砂 · 方案 F ===== */
+  .tc-wrap{
+    --tc-line:#DFDCD4;
+    --tc-line-soft:#E8E5DE;
+    --tc-muted:#6B6861;
+    --tc-faint:#96938C;
+    --tc-accent:#E2412F;
+    --tc-accent-soft:rgba(226,65,47,.055);
+    --tc-grey-soft:rgba(18,18,18,.04);
+    --tc-serif:var(--font-sans);
+    grid-column:1 / -1;
+    width:100%;
+  }
 
-        .tc-wrap .tc-lede{
-          margin:0 0 4px; font-size:15.2px; line-height:1.95; color:var(--tc-muted);
-          text-align:justify; text-justify:inter-ideograph;
-        }
+  .tc-wrap .tc-lede{
+    margin:0 0 4px; font-size:14.5px; line-height:2; color:var(--tc-muted);
+    text-align:justify; text-justify:inter-ideograph;
+  }
 
-        /* 正文换宋体；编号、徽标保持等宽/无衬线，保住层级 */
-        .tc-wrap .tc-lede,
-        .tc-wrap .tc-name,
-        .tc-wrap .tc-rows > li > div,
-        .tc-wrap .tc-note{font-family:var(--tc-serif);}
+  /* --- 课程条目：顶部一道墨线，无卡片无底色 --- */
+  .tc-wrap .tc-grid{
+    list-style:none; margin:0; padding:0;
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:34px; row-gap:0;
+  }
+  .tc-wrap .tc-card{
+    display:grid; grid-template-columns:1.9rem minmax(0,1fr);
+    align-items:baseline; column-gap:10px; row-gap:6px;
+    margin:0; padding:15px 0 16px;
+    border:0; border-top:1px solid var(--tc-line);
+    border-radius:0; background:transparent;
+    transition:none;
+  }
+  .tc-wrap .tc-card:hover{background:transparent;}
 
-        /* --- 课程卡片 --- */
-        .tc-wrap .tc-grid{
-          list-style:none; margin:0; padding:0;
-          display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px;
-        }
-        .tc-wrap .tc-card{
-          display:grid; grid-template-columns:1.7rem minmax(0,1fr);
-          align-items:baseline; column-gap:12px; row-gap:7px;
-          margin:0; padding:13px 18px 14px;
-          border:1px solid var(--tc-line); border-radius:5px;
-          background:var(--card,#FFFCF5);
-          transition:border-color .2s ease, background-color .2s ease;
-        }
-        .tc-wrap .tc-card:hover{border-color:rgba(158,70,48,.36); background:#FBF5E9;}
+  .tc-wrap .tc-num{
+    grid-column:1; grid-row:1;
+    font-family:var(--font-label);
+    font-style:normal;
+    font-size:10px; line-height:1.9; letter-spacing:.12em;
+    color:var(--tc-accent);
+  }
+  .tc-wrap .tc-name{
+    grid-column:2; grid-row:1;
+    margin:0; font-family:var(--font-sans);
+    font-size:17px; font-weight:500; line-height:1.6;
+    letter-spacing:.04em; color:var(--ink);
+  }
+  .tc-wrap .tc-badges{
+    grid-column:2; grid-row:2;
+    display:flex; flex-wrap:wrap; gap:5px 12px; margin:0; padding:0;
+  }
+  .tc-wrap .tc-badge{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:0; border-radius:0;
+    font-family:var(--font-sans);
+    font-size:11px; line-height:1.7; letter-spacing:.05em;
+    white-space:nowrap; background:transparent;
+  }
+  .tc-wrap .tc-badge--award{
+    color:var(--tc-accent); font-weight:500;
+  }
+  .tc-wrap .tc-badge--award::before{
+    content:""; width:4px; height:4px; border-radius:50%;
+    background:currentColor; opacity:.9;
+  }
+  .tc-wrap .tc-badge--collab{
+    color:var(--tc-muted); font-weight:400;
+  }
+  .tc-wrap .tc-badge--collab::before{
+    content:"—"; color:var(--tc-faint);
+  }
 
-        .tc-wrap .tc-num{
-          grid-column:1; grid-row:1;
-          font-family:var(--font-latin,"Iowan Old Style",Palatino,serif);
-          font-style:italic;
-          font-size:12px; line-height:1.6; letter-spacing:.04em;
-          color:#A99A87;
-        }
-        .tc-wrap .tc-name{
-          grid-column:2; grid-row:1;
-          margin:0; font-family:var(--font-kai,"Kaiti SC","STKaiti","KaiTi",serif);
-          font-size:18px; font-weight:600; line-height:1.6;
-          letter-spacing:.06em; color:var(--ink,#2B2520);
-        }
-        .tc-wrap .tc-badges{
-          grid-column:2; grid-row:2;
-          display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:0;
-        }
-        .tc-wrap .tc-badge{
-          display:inline-flex; align-items:center; gap:5px;
-          padding:2px 7px 3px; border-radius:3px;
-          font-family:var(--tc-serif);
-          font-size:11px; line-height:1.6; letter-spacing:.03em;
-          white-space:nowrap;
-        }
-        .tc-wrap .tc-badge--award{
-          color:var(--tc-accent); background:var(--tc-accent-soft); font-weight:600;
-        }
-        .tc-wrap .tc-badge--award::before{
-          content:""; width:4px; height:4px; border-radius:50%;
-          background:currentColor; opacity:.8;
-        }
-        .tc-wrap .tc-badge--collab{
-          color:#8A745E; background:var(--tc-grey-soft); font-weight:400;
-        }
+  /* --- 学生培养：类别 + 事实 --- */
+  .tc-wrap .tc-rows{
+    list-style:none; margin:0; padding:0;
+    border-top:1px solid var(--tc-line);
+  }
+  .tc-wrap .tc-rows > li{
+    display:grid; grid-template-columns:5.8rem minmax(0,1fr);
+    column-gap:1.1rem; align-items:baseline;
+    margin:0; padding:12px 0 13px;
+    border-bottom:1px solid var(--tc-line-soft);
+    font-size:14.2px; line-height:1.85; color:var(--ink);
+  }
+  .tc-wrap .tc-rows > li:last-child{border-bottom:1px solid var(--tc-line);}
+  .tc-wrap .tc-rows > li > span{
+    font-size:11.5px; letter-spacing:.08em; color:var(--tc-faint);
+  }
 
-        /* --- 学生培养：类别 + 事实 --- */
-        .tc-wrap .tc-rows{
-          list-style:none; margin:0; padding:0;
-          border-top:1px solid var(--tc-line);
-        }
-        .tc-wrap .tc-rows > li{
-          display:grid; grid-template-columns:5.6rem minmax(0,1fr);
-          column-gap:1.1rem; align-items:baseline;
-          margin:0; padding:11px 0 12px;
-          border-bottom:1px solid var(--tc-line);
-          font-size:14.8px; line-height:1.8;
-        }
-        .tc-wrap .tc-rows > li:last-child{border-bottom:none;}
-        .tc-wrap .tc-rows > li > span{
-          font-size:12.5px; letter-spacing:.04em; color:var(--tc-muted);
-        }
+  .tc-wrap .tc-note{
+    margin:18px 0 0; font-size:12.5px; line-height:1.95; color:var(--tc-faint);
+  }
+  .tc-wrap .tc-note a{
+    color:var(--ink); text-decoration:none; border-bottom:1px solid rgba(226,65,47,.45);
+  }
+  .tc-wrap .tc-note a:hover{color:var(--tc-accent); border-bottom-color:currentColor;}
 
-        .tc-wrap .tc-note{
-          margin:18px 0 0; font-size:13.4px; line-height:1.9; color:var(--tc-muted);
-        }
-        .tc-wrap .tc-note a{color:var(--tc-accent); text-decoration:none; border-bottom:1px solid rgba(158,70,48,.3);}
-        .tc-wrap .tc-note a:hover{border-bottom-color:currentColor;}
-
-        @media (max-width:720px){
-          .tc-wrap .tc-grid{grid-template-columns:minmax(0,1fr); gap:11px;}
-          .tc-wrap .tc-card{padding:12px 15px 13px; column-gap:10px;}
-          .tc-wrap .tc-name{font-size:16px;}
-          .tc-wrap .tc-rows > li{grid-template-columns:4.6rem minmax(0,1fr); column-gap:.8rem; font-size:14.4px;}
-        }
-      </style>
+  @media (max-width:720px){
+    .tc-wrap .tc-grid{grid-template-columns:minmax(0,1fr); column-gap:0;}
+    .tc-wrap .tc-card{padding:13px 0 14px; column-gap:8px;}
+    .tc-wrap .tc-name{font-size:16px;}
+    .tc-wrap .tc-rows > li{grid-template-columns:4.8rem minmax(0,1fr); column-gap:.8rem; font-size:14px;}
+  }
+</style>
 
       <p class="tc-lede">承担本科生与研究生课程教学，兼及本科生班主任与毕业设计指导。其中三门课程获评华中科技大学“学生最满意课堂”。</p>
 

@@ -1,77 +1,73 @@
 <!-- 修改本文件即可更新对应区域；请保留原有 id 和标签结构。 -->
 <section class="panel" id="admissions" aria-labelledby="title-admissions">
   <style>
-    /* 正文宋体 + 西文旧式衬线；表头、年级标题用楷体 */
-    #admissions{ --ad-serif:var(--font-song,"Songti SC","STSong","SimSun",serif); }
-    #admissions .member-table td{font-family:var(--ad-serif);}
-    #admissions .content p{
-      font-family:var(--ad-serif);
-      font-size:0.95rem; line-height:1.9; text-align:justify;
-    }
-    /* 仅作用于 #admissions 内部，不污染其他板块；可整段移到 <head> 的 <style> 里 */
-    #admissions .member-table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-      font-size: 0.97rem;
-      line-height: 1.6;
-      margin: 0.25rem 0 0;
-    }
-    #admissions .member-table col.col-name   { width: 27%; }
-    #admissions .member-table col.col-major  { width: 40%; }
-    #admissions .member-table col.col-degree { width: 33%; }
+  /* 黑白朱砂 · 方案 F：成员表与招生说明 */
+  #admissions .member-table td{font-family:var(--font-sans);}
+  #admissions .content p{
+    font-family:var(--font-sans);
+    font-size:14.2px; line-height:2; text-align:justify; color:#3F3D39;
+  }
+  #admissions .member-table{
+    width:100%;
+    border-collapse:collapse;
+    table-layout:fixed;
+    font-size:13.6px;
+    line-height:1.65;
+    margin:0.35rem 0 0;
+  }
+  #admissions .member-table col.col-name  { width:27%; }
+  #admissions .member-table col.col-major { width:40%; }
+  #admissions .member-table col.col-degree{ width:33%; }
 
-    #admissions .member-table thead th {
-      text-align: left;
-      font-weight: 600;
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
-      padding: 0 0.7rem 0.5rem 0;
-      border-bottom: 1px solid rgba(150, 120, 85, 0.42);
-      opacity: 0.6;
-      white-space: nowrap;
-    }
+  #admissions .member-table thead th{
+    text-align:left;
+    font-weight:500;
+    font-size:10.5px;
+    letter-spacing:0.14em;
+    color:#96938C;
+    padding:0 0.7rem 0.55rem 0;
+    border-bottom:1px solid #121212;
+    white-space:nowrap;
+  }
 
-    #admissions .member-table td {
-      padding: 0.5rem 0.7rem 0.5rem 0;
-      border-bottom: 1px solid rgba(150, 120, 85, 0.22);
-      vertical-align: baseline;
-      word-break: break-word;
-    }
-    #admissions .member-table td:first-child { font-weight: 600; letter-spacing: 0.02em; }
-    #admissions .member-table td:last-child  { opacity: 0.72; font-size: 0.92em; }
-    #admissions .member-table .note          { font-size: 0.9em; opacity: 0.75; font-weight: 400; }
+  #admissions .member-table td{
+    padding:0.68rem 0.7rem 0.68rem 0;
+    border-bottom:1px solid var(--line-soft,#E8E5DE);
+    vertical-align:baseline;
+    word-break:break-word;
+  }
+  #admissions .member-table td:first-child{font-weight:600; letter-spacing:0.02em; color:var(--ink);}
+  #admissions .member-table td:last-child{color:#6B6861; font-size:0.94em;}
+  #admissions .member-table .note{font-size:0.9em; color:#96938C; font-weight:400;}
 
-    #admissions .member-table tr.cohort th {
-      text-align: left;
-      padding: 1.35rem 0 0.45rem;
-      font-family: var(--font-kai, "Kaiti SC", "STKaiti", "KaiTi", serif);
-      font-size: 1rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      border-bottom: 1px solid rgba(150, 120, 85, 0.38);
-      color: var(--accent);
-    }
-    #admissions .member-table tr.cohort th::before {
-      content: "";
-      display: inline-block;
-      width: 6px; height: 6px;
-      margin-right: 0.5em;
-      border-radius: 50%;
-      background: currentColor;
-      opacity: 0.55;
-      vertical-align: 0.12em;
-    }
+  #admissions .member-table tr.cohort th{
+    text-align:left;
+    padding:1.5rem 0 0.55rem;
+    font-family:var(--font-sans);
+    font-size:11.5px;
+    font-weight:600;
+    letter-spacing:0.14em;
+    border-bottom:1px solid var(--line,#DFDCD4);
+    color:var(--accent,#E2412F);
+  }
+  #admissions .member-table tr.cohort th::before{
+    content:"";
+    display:inline-block;
+    width:14px; height:1px;
+    margin-right:0.65em;
+    background:currentColor;
+    vertical-align:0.28em;
+  }
 
-    @media (max-width: 640px) {
-      #admissions .member-table { font-size: 0.88rem; }
-      #admissions .member-table col.col-name   { width: 30%; }
-      #admissions .member-table col.col-major  { width: 38%; }
-      #admissions .member-table col.col-degree { width: 32%; }
-      #admissions .member-table td,
-      #admissions .member-table thead th { padding-right: 0.45rem; }
-    }
-  </style>
+  @media (max-width:640px){
+    #admissions .member-table{font-size:12.8px;}
+    #admissions .member-table col.col-name  { width:30%; }
+    #admissions .member-table col.col-major { width:38%; }
+    #admissions .member-table col.col-degree{ width:32%; }
+    #admissions .member-table td,
+    #admissions .member-table thead th{padding-right:0.45rem;}
+  }
+</style>
 
   <div class="section-heading"><span>05</span><h2 id="title-admissions">团队成员与招生</h2></div>
 

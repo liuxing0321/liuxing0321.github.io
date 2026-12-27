@@ -1,75 +1,130 @@
 <!-- 修改本文件即可更新对应区域；请保留原有 id 和标签结构。 -->
 <style>
-  /* ===== 侧边栏：深檀褐底 + 暖米白文字 + 姓名楷体 =====
-     改底色只需改下面 background 的色值；文字色变量会跟着协调。 */
+  /* ===== 右侧人物栏：墨线分隔 + 黑白照片 + 朱砂职称 =====
+     方案 F 的侧栏不再用深色底卡片，而是与正文同底，靠左侧一条墨线分开。 */
   [data-include="sections/profile.html"]{
-    background:#2E2119;
-    padding:24px 20px;
-    border-radius:6px;
-    box-shadow:0 8px 24px rgba(60,40,24,.14);
+    background:transparent;
+    padding:0;
   }
 
   .profile{
-    --pf-accent:#F4E5CE;
-    --pf-accent-soft:rgba(244,229,206,.08);
-    --pf-line:rgba(244,229,206,.20);
-    --pf-muted:#C4AE94;
-    /* 姓名与单位：姓名楷体、单位宋体，西文自动落到旧式衬线 */
-    --pf-kai:var(--font-kai,"Kaiti SC","STKaiti","KaiTi",serif);
-    --pf-serif:var(--font-song,"Songti SC","STSong","SimSun",serif);
+    --pf-accent:#E2412F;
+    --pf-muted:#6B6861;
+    --pf-faint:#96938C;
+    --pf-line:#DCD8CF;
+    border-left:1px solid var(--ink);
+    padding-left:22px;
   }
 
   .profile .photo{
-    background:var(--pf-accent-soft);
-    border:1px solid var(--pf-line);
-    box-shadow:0 6px 18px rgba(20,12,6,.35);
+    background:#E6E3DC;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+    height:auto;
+    aspect-ratio:260 / 285;
+    object-fit:cover;
+    object-position:top;
   }
 
-  /* 姓名用楷体；罗马字用旧式衬线小字距，职称标签用宋体 */
   .profile .name{
-    font-family:var(--pf-kai);
-    color:var(--pf-accent);
-    font-weight:600;
-    letter-spacing:7px;
+    font-family:var(--font-sans);
+    color:var(--ink);
+    font-weight:700;
+    font-size:21px;
+    letter-spacing:.16em;
+    margin:18px 0 2px;
+    line-height:1.4;
   }
   .profile .roman{
-    font-family:var(--font-latin,"Iowan Old Style",Palatino,serif);
-    color:var(--pf-muted);
+    font-family:var(--font-label);
+    color:var(--pf-faint);
+    font-size:10px;
     letter-spacing:.3em;
+    margin:0 0 12px;
   }
   .profile .role{
-    font-family:var(--pf-serif);
+    font-family:var(--font-sans);
     color:var(--pf-accent);
-    font-weight:600;
+    font-size:12.5px;
+    font-weight:500;
+    letter-spacing:.06em;
+    margin:0;
+    line-height:1.7;
   }
   .profile .role + .role{
     color:var(--pf-muted);
     font-weight:400;
+    margin-top:1px;
   }
   .profile .uni{
-    font-family:var(--pf-serif);
+    font-family:var(--font-sans);
     color:var(--pf-muted);
+    font-size:11.5px;
+    letter-spacing:.04em;
+    margin:6px 0 16px;
+    line-height:1.6;
   }
 
+  .profile .tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:5px 14px;
+  }
   .profile .tags span{
-    background:var(--pf-accent-soft);
-    color:var(--pf-accent);
-    border:1px solid var(--pf-line);
-    font-family:var(--pf-serif);
+    background:transparent;
+    color:#4F4C47;
+    border:0;
+    border-bottom:1px solid var(--pf-line);
+    border-radius:0;
+    padding:2px 0 3px;
+    font-family:var(--font-sans);
+    font-size:11px;
+    letter-spacing:.05em;
   }
 
   .profile .source-link{
-    font-family:var(--pf-serif);
-    color:var(--pf-accent);
-    border-bottom:1px solid var(--pf-line);
+    display:inline-block;
+    margin-top:18px;
+    font-family:var(--font-sans);
+    font-size:11.5px;
+    letter-spacing:.06em;
+    color:var(--ink);
+    background:transparent;
+    border:0;
+    border-bottom:1px solid var(--pf-accent);
+    padding-bottom:3px;
+    text-decoration:none;
   }
   .profile .source-link:hover{
-    color:#FFFFFF;
+    color:var(--pf-accent);
     border-bottom-color:currentColor;
   }
 
-  @media (max-width:740px){
-    [data-include="sections/profile.html"]{padding:18px 16px;}
+  /* 窄屏：人物栏变为页首横向信息条，底部一条墨线 */
+  @media (max-width:860px){
+    .profile{
+      display:grid;
+      grid-template-columns:86px minmax(0,1fr);
+      column-gap:20px;
+      border-left:0;
+      border-bottom:1px solid var(--ink);
+      padding:0 0 24px;
+      align-items:start;
+    }
+    .profile .photo{
+      width:86px;
+      height:96px;
+      aspect-ratio:auto;
+      grid-column:1;
+      grid-row:1 / span 8;
+    }
+    .profile .name{margin:0 0 2px; font-size:19px; letter-spacing:.14em; grid-column:2;}
+    .profile .roman{grid-column:2; margin:0 0 6px;}
+    .profile .role{grid-column:2; font-size:12px;}
+    .profile .uni{grid-column:2; margin:4px 0 0;}
+    .profile .tags{grid-column:2; margin-top:10px; gap:4px 12px;}
+    .profile .source-link{grid-column:2; margin-top:10px; width:max-content;}
   }
 </style>
 

@@ -5,81 +5,75 @@
   <div class="content">
     <section class="hn-wrap">
       <style>
-        /* ===== 05 荣誉奖励：年份列 + 奖项 + 授予单位（右对齐），仅作用于本面板 ===== */
-        .hn-wrap{
-          --hn-line:rgba(140,110,80,.22);
-          --hn-muted:#7B6F62;
-          --hn-accent:#9E4630;      /* 与站点主色一致；改这一行即可整体换色 */
-          /* 正文宋体 + 西文旧式衬线 */
-          --hn-serif:var(--font-song,"Songti SC","STSong","SimSun",serif);
-          grid-column:1 / -1;
-          width:100%;
-        }
+  /* ===== 荣誉奖励：年份列 + 奖项 + 授予单位，黑白朱砂 · 方案 F ===== */
+  .hn-wrap{
+    --hn-line:#DFDCD4;
+    --hn-line-soft:#E8E5DE;
+    --hn-muted:#6B6861;
+    --hn-faint:#96938C;
+    --hn-accent:#E2412F;
+    --hn-serif:var(--font-sans);
+    grid-column:1 / -1;
+    width:100%;
+  }
 
-        /* 正文与授予单位换宋体；年份、分组标题保持等宽/无衬线 */
-        .hn-wrap .hn-title,
-        .hn-wrap .hn-sub2,
-        .hn-wrap .hn-org{font-family:var(--hn-serif);}
+  .hn-wrap .hn-sub{
+    display:flex; align-items:center; gap:.8rem;
+    margin:2.4rem 0 .45rem; padding:0 0 .55rem;
+    font-family:var(--font-sans);
+    font-size:13.5px; font-weight:600; letter-spacing:.12em; line-height:1.5;
+    color:var(--ink);
+    border-bottom:1px solid var(--hn-line);
+  }
+  .hn-wrap .hn-sub:first-child{margin-top:0;}
+  .hn-wrap .hn-sub::before{
+    content:""; width:14px; height:1px; flex:none;
+    background:var(--hn-accent);
+  }
 
-        .hn-wrap .hn-sub{
-          display:flex; align-items:center; gap:.6rem;
-          margin:1.9rem 0 .35rem;
-          font-family:var(--font-kai,"Kaiti SC","STKaiti","KaiTi",serif);
-          font-size:1.06rem; font-weight:600; letter-spacing:.08em; line-height:1.5;
-          color:var(--ink);
-        }
-        .hn-wrap .hn-sub:first-child{margin-top:.2rem;}
-        .hn-wrap .hn-sub::before{
-          content:""; width:3px; height:.95em; flex:none;
-          background:var(--hn-accent); border-radius:1px;
-        }
-        .hn-wrap .hn-sub::after{
-          content:""; flex:1; height:1px; background:var(--hn-line);
-        }
+  .hn-wrap .hn-list{list-style:none; margin:0; padding:0;}
+  .hn-wrap .hn-list > li{
+    display:grid;
+    grid-template-columns:4.2rem minmax(0,1fr) auto;
+    column-gap:1.1rem; align-items:baseline;
+    margin:0; padding:.68rem 0;
+    border-bottom:1px solid var(--hn-line-soft);
+  }
+  .hn-wrap .hn-list > li:last-child{border-bottom:none;}
 
-        .hn-wrap .hn-list{list-style:none; margin:0; padding:0;}
-        .hn-wrap .hn-list > li{
-          display:grid;
-          grid-template-columns:4.2rem minmax(0,1fr) auto;
-          column-gap:1.1rem; align-items:baseline;
-          margin:0; padding:.62rem 0;
-          border-bottom:1px solid var(--hn-line);
-        }
-        .hn-wrap .hn-list > li:last-child{border-bottom:none; padding-bottom:.15rem;}
+  .hn-wrap .hn-year{
+    font-family:var(--font-label);
+    font-size:.76rem; line-height:1.7; letter-spacing:.05em;
+    color:var(--hn-accent); font-variant-numeric:tabular-nums; font-weight:500;
+  }
 
-        .hn-wrap .hn-year{
-          font-family:var(--font-latin,"Iowan Old Style",Palatino,serif);
-          font-size:.87rem; line-height:1.7; letter-spacing:.03em;
-          color:var(--hn-accent); font-variant-numeric:tabular-nums;
-        }
+  .hn-wrap .hn-title{margin:0; font-size:14.5px; font-weight:500; line-height:1.7; color:var(--ink);}
+  .hn-wrap .hn-title a{
+    color:inherit; text-decoration:none;
+    border-bottom:1px solid transparent;
+    transition:color .18s ease, border-color .18s ease;
+  }
+  .hn-wrap .hn-title a:hover,
+  .hn-wrap .hn-title a:focus-visible{color:var(--hn-accent); border-bottom-color:currentColor;}
 
-        .hn-wrap .hn-title{margin:0; font-size:.96rem; font-weight:500; line-height:1.7;}
-        .hn-wrap .hn-title a{
-          color:inherit; text-decoration:none;
-          border-bottom:1px solid transparent;
-          transition:color .18s ease, border-color .18s ease;
-        }
-        .hn-wrap .hn-title a:hover,
-        .hn-wrap .hn-title a:focus-visible{color:var(--hn-accent); border-bottom-color:currentColor;}
+  .hn-wrap .hn-sub2{margin:.2rem 0 0; font-size:12.5px; line-height:1.75; color:var(--hn-muted);}
+  .hn-wrap .hn-note{font-size:.86em; font-weight:400; color:var(--hn-faint);}
 
-        .hn-wrap .hn-sub2{margin:.18rem 0 0; font-size:.85rem; line-height:1.7; color:var(--hn-muted);}
-        .hn-wrap .hn-note{font-size:.85em; font-weight:400; color:var(--hn-muted);}
+  .hn-wrap .hn-org{
+    font-size:11.5px; line-height:1.7; letter-spacing:.04em;
+    color:var(--hn-faint); text-align:right; white-space:nowrap;
+  }
+  .hn-wrap .hn-org--key{color:var(--hn-accent); font-weight:500;}
 
-        .hn-wrap .hn-org{
-          font-size:.8rem; line-height:1.7; letter-spacing:.02em;
-          color:var(--hn-muted); text-align:right; white-space:nowrap;
-        }
-        .hn-wrap .hn-org--key{color:var(--hn-accent); font-weight:600;}
-
-        @media (max-width:620px){
-          .hn-wrap .hn-list > li{
-            grid-template-columns:3.3rem minmax(0,1fr);
-            column-gap:.8rem; row-gap:.1rem;
-          }
-          .hn-wrap .hn-org{grid-column:2; justify-self:start; text-align:left;}
-          .hn-wrap .hn-title{font-size:.92rem;}
-        }
-      </style>
+  @media (max-width:620px){
+    .hn-wrap .hn-list > li{
+      grid-template-columns:3.3rem minmax(0,1fr);
+      column-gap:.8rem; row-gap:.1rem;
+    }
+    .hn-wrap .hn-org{grid-column:2; justify-self:start; text-align:left;}
+    .hn-wrap .hn-title{font-size:14px;}
+  }
+</style>
 
       <h3 class="hn-sub">人才与重要荣誉</h3>
       <ul class="hn-list">
