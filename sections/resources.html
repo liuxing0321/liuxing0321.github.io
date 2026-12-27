@@ -1,15 +1,15 @@
 <!-- ============================================================
-     06 学术故事
-     本文件对应顶部导航「学术故事」，面板 id 为 story。
+     03 学术故事（并入「学术方向与成果」页）
+     面板 id 为 story。
      修改文字时保留 id 与 aria-labelledby。
      ============================================================ -->
 <style>
-  /* ===== 阅读区：宋体正文，与履历类板块的表格排版形成对比 ===== */
+  /* ===== 阅读区：宋体正文 + 楷体小标题，与履历类板块的表格排版形成对比 ===== */
   .wb-wrap{
-    --wb-accent:#1b3a57;
-    --wb-accent-soft:rgba(27,58,87,.07);
-    --wb-line:rgba(120,125,132,.22);
-    --wb-meta:#6f757c;
+    --wb-accent:#9E4630;
+    --wb-accent-soft:rgba(158,70,48,.08);
+    --wb-line:rgba(140,110,80,.22);
+    --wb-meta:#7B6F62;
     grid-column:1 / -1;
     width:100%;
   }
@@ -23,13 +23,15 @@
   .wb-wrap .wb-story p{
     margin:0 0 .95em; font-size:.95rem; line-height:2; letter-spacing:.01em;
     text-align:justify; text-justify:inter-ideograph;
-    font-family:"Songti SC","Noto Serif CJK SC","Noto Serif SC",STSong,"SimSun",serif;
+    font-family:var(--font-song,"Songti SC","STSong","SimSun",serif);
   }
   .wb-wrap .wb-story p:last-child{margin-bottom:0;}
 
   .wb-wrap .wb-act{
     display:flex; align-items:center; gap:.6rem;
-    margin:1.9rem 0 .9rem; font-size:.95rem; font-weight:600; letter-spacing:.02em;
+    margin:2rem 0 .95rem; font-size:1.06rem; font-weight:600; letter-spacing:.08em;
+    font-family:var(--font-kai,"Kaiti SC","STKaiti","KaiTi",serif);
+    color:var(--ink);
   }
   .wb-wrap .wb-act::before{
     content:""; width:1.1rem; height:1px; flex:none; background:var(--wb-accent);
@@ -42,8 +44,9 @@
   }
   .wb-wrap .wb-works > li:last-child{border-bottom:none; padding-bottom:0;}
   .wb-wrap .wb-num{
-    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-    font-size:.74rem; line-height:2.1; letter-spacing:.06em; color:var(--wb-accent);
+    font-family:var(--font-latin,"Iowan Old Style",Palatino,serif);
+    font-style:italic;
+    font-size:.84rem; line-height:2.1; letter-spacing:.03em; color:var(--wb-accent);
   }
   .wb-wrap .wb-works .wb-work{
     margin:0; font-weight:600; font-size:.97rem; line-height:1.75;
@@ -55,9 +58,9 @@
   .wb-wrap .wb-works .wb-work a:hover,
   .wb-wrap .wb-works .wb-work a:focus-visible{color:var(--wb-accent); border-bottom-color:currentColor;}
   .wb-wrap .wb-works .wb-venue{
-    margin:.25rem 0 .6rem; font-size:.78rem; line-height:1.7; letter-spacing:.02em;
+    margin:.25rem 0 .6rem; font-size:.8rem; line-height:1.7; letter-spacing:.03em;
     color:var(--wb-meta);
-    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    font-family:var(--font-song,"Songti SC","STSong","SimSun",serif);
   }
   .wb-wrap .wb-works p{margin-bottom:.5em; font-size:.93rem; line-height:1.95;}
 
@@ -67,15 +70,15 @@
   }
   @media (prefers-color-scheme:dark){
     .wb-wrap{
-      --wb-accent:#8fb6d6; --wb-accent-soft:rgba(143,182,214,.12);
-      --wb-line:rgba(210,215,222,.18); --wb-meta:#98a1ab;
+      --wb-accent:#D9A57E; --wb-accent-soft:rgba(217,165,126,.12);
+      --wb-line:rgba(230,215,195,.18); --wb-meta:#A8967F;
     }
   }
 </style>
 
 
 <section class="panel" id="story" aria-labelledby="title-story">
-  <div class="section-heading"><span>06</span><h2 id="title-story">学术故事</h2></div>
+  <div class="section-heading"><span>03</span><h2 id="title-story">学术故事</h2></div>
 
   <div class="content">
     <section class="wb-wrap">

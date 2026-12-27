@@ -7,10 +7,10 @@
       <style>
         /* ===== 07 学术活动：学术会议 + 同行评议，仅作用于本面板 ===== */
         .ac-wrap{
-          --ac-line:#e1e7e8;
-          --ac-muted:#647580;
-          --ac-accent:#16736f;
-          --ac-serif:"Songti SC","Noto Serif CJK SC",STSong,SimSun,serif;
+          --ac-line:#E6D8C4;
+          --ac-muted:#7B6F62;
+          --ac-accent:#9E4630;
+          --ac-serif:var(--font-song,"Songti SC","STSong","SimSun",serif);
           grid-column:1 / -1;
           width:100%;
         }
@@ -22,9 +22,10 @@
         }
 
         .ac-wrap .ac-h{
-          margin:26px 0 12px; padding:0; border:0;
-          font-size:1.05rem; font-weight:600; letter-spacing:.04em; line-height:1.5;
-          color:#193244;
+          margin:28px 0 12px; padding:0; border:0;
+          font-family:var(--font-kai,"Kaiti SC","STKaiti","KaiTi",serif);
+          font-size:1.14rem; font-weight:600; letter-spacing:.08em; line-height:1.5;
+          color:var(--ink,#2B2520);
         }
 
         /* --- 学术会议：时间线卡片，新会议插在最上面 --- */
@@ -38,7 +39,7 @@
           content:""; position:absolute; left:0; top:22px;
           width:7px; height:7px; border-radius:50%;
           background:var(--ac-accent);
-          box-shadow:0 0 0 3px rgba(22,115,111,.13);
+          box-shadow:0 0 0 3px rgba(158,70,48,.14);
         }
 
         /* 日期 + 身份标签 */
@@ -47,21 +48,21 @@
           margin:0 0 .5rem;
         }
         .ac-wrap .ac-conf-date{
-          font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-          font-size:.8rem; letter-spacing:.02em;
+          font-family:var(--font-latin,"Iowan Old Style",Palatino,serif);
+          font-size:.86rem; letter-spacing:.03em;
           color:var(--ac-accent); font-variant-numeric:tabular-nums;
         }
         .ac-wrap .ac-conf-role{
-          font-size:.72rem; letter-spacing:.04em;
+          font-size:.74rem; letter-spacing:.05em;
           padding:.08rem .45rem; border-radius:3px;
-          color:var(--ac-accent); background:rgba(22,115,111,.08);
+          color:var(--ac-accent); background:rgba(158,70,48,.09);
         }
 
-        /* 会议名称：宋体 */
+        /* 会议名称：宋体加粗，墨色 */
         .ac-wrap .ac-conf-name{
           margin:0 0 .55rem; font-family:var(--ac-serif);
-          font-size:1.02rem; font-weight:600; line-height:1.6;
-          color:#20323c;
+          font-size:1.04rem; font-weight:600; line-height:1.65; letter-spacing:.02em;
+          color:var(--ink,#2B2520);
         }
 
         /* 主办方 / 地点：标签 + 值 */
@@ -79,14 +80,14 @@
         /* 报告题目：左侧细线引文块 */
         .ac-wrap .ac-conf-talk{
           margin:.6rem 0 0; padding:.5rem .85rem;
-          border-left:2px solid rgba(22,115,111,.42);
-          background:rgba(22,115,111,.045); border-radius:0 4px 4px 0;
-          font-family:var(--ac-serif); font-size:.94rem; line-height:1.7;
+          border-left:2px solid rgba(158,70,48,.42);
+          background:rgba(158,70,48,.055); border-radius:0 4px 4px 0;
+          font-family:var(--ac-serif); font-size:.95rem; line-height:1.75;
         }
         .ac-wrap .ac-conf-talk b{
-          font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
-          font-size:.74rem; font-weight:600; letter-spacing:.05em;
-          color:var(--ac-accent); margin-right:.4rem;
+          font-family:var(--font-kai,"Kaiti SC","STKaiti","KaiTi",serif);
+          font-size:.86rem; font-weight:600; letter-spacing:.08em;
+          color:var(--ac-accent); margin-right:.45rem;
         }
 
         /* --- 期刊外审：两列目录式排列 --- */
@@ -101,13 +102,13 @@
           margin:0; padding:.72rem 0 .72rem 15px;
           border-top:1px solid var(--ac-line);
           font-family:var(--ac-serif);
-          font-size:16.5px; line-height:1.55; letter-spacing:.015em;
-          color:#20323c;
+          font-size:16.5px; line-height:1.6; letter-spacing:.02em;
+          color:var(--ink,#2B2520);
         }
         .ac-wrap .ac-journals > li::before{
           content:""; position:absolute; left:0; top:.86em; bottom:.86em;
           width:2px; border-radius:1px;
-          background:rgba(22,115,111,.45);
+          background:rgba(158,70,48,.45);
           transition:background-color .2s ease;
         }
         .ac-wrap .ac-journals > li:hover::before{background:var(--ac-accent);}
@@ -133,7 +134,7 @@
         }
         .ac-wrap .ac-note a{
           color:var(--ac-accent); text-decoration:none;
-          border-bottom:1px solid rgba(22,115,111,.28);
+          border-bottom:1px solid rgba(158,70,48,.3);
         }
         .ac-wrap .ac-note a:hover{border-bottom-color:currentColor;}
 

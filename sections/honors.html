@@ -1,17 +1,17 @@
 <!-- 修改本文件即可更新对应区域；请保留原有 id 和标签结构。 -->
 <section class="panel" id="honors" aria-labelledby="title-honors">
-  <div class="section-heading"><span>05</span><h2 id="title-honors">荣誉奖励</h2></div>
+  <div class="section-heading"><span>06</span><h2 id="title-honors">荣誉奖励</h2></div>
 
   <div class="content">
     <section class="hn-wrap">
       <style>
         /* ===== 05 荣誉奖励：年份列 + 奖项 + 授予单位（右对齐），仅作用于本面板 ===== */
         .hn-wrap{
-          --hn-line:rgba(120,125,132,.2);
-          --hn-muted:#7d8b93;
-          --hn-accent:#16736f;      /* 与站点主色一致；改这一行即可整体换色 */
-          /* 正文宋体：与 01 / 02 / 03 / 04 / 06 同一字体栈 */
-          --hn-serif:"Songti SC","Noto Serif CJK SC","Noto Serif SC",STSong,"SimSun",serif;
+          --hn-line:rgba(140,110,80,.22);
+          --hn-muted:#7B6F62;
+          --hn-accent:#9E4630;      /* 与站点主色一致；改这一行即可整体换色 */
+          /* 正文宋体 + 西文旧式衬线 */
+          --hn-serif:var(--font-song,"Songti SC","STSong","SimSun",serif);
           grid-column:1 / -1;
           width:100%;
         }
@@ -24,7 +24,9 @@
         .hn-wrap .hn-sub{
           display:flex; align-items:center; gap:.6rem;
           margin:1.9rem 0 .35rem;
-          font-size:.95rem; font-weight:650; letter-spacing:.04em; line-height:1.5;
+          font-family:var(--font-kai,"Kaiti SC","STKaiti","KaiTi",serif);
+          font-size:1.06rem; font-weight:600; letter-spacing:.08em; line-height:1.5;
+          color:var(--ink);
         }
         .hn-wrap .hn-sub:first-child{margin-top:.2rem;}
         .hn-wrap .hn-sub::before{
@@ -46,8 +48,8 @@
         .hn-wrap .hn-list > li:last-child{border-bottom:none; padding-bottom:.15rem;}
 
         .hn-wrap .hn-year{
-          font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-          font-size:.78rem; line-height:1.7; letter-spacing:.02em;
+          font-family:var(--font-latin,"Iowan Old Style",Palatino,serif);
+          font-size:.87rem; line-height:1.7; letter-spacing:.03em;
           color:var(--hn-accent); font-variant-numeric:tabular-nums;
         }
 

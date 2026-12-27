@@ -1,8 +1,8 @@
 <!-- 修改本文件即可更新对应区域；请保留原有 id 和标签结构。 -->
 <section class="panel" id="admissions" aria-labelledby="title-admissions">
   <style>
-    /* 正文宋体：与 01 / 02 / 03 / 06 同一字体栈；表头、年级标题保持黑体 */
-    #admissions{ --ad-serif:"Songti SC","Noto Serif CJK SC","Noto Serif SC",STSong,"SimSun",serif; }
+    /* 正文宋体 + 西文旧式衬线；表头、年级标题用楷体 */
+    #admissions{ --ad-serif:var(--font-song,"Songti SC","STSong","SimSun",serif); }
     #admissions .member-table td{font-family:var(--ad-serif);}
     #admissions .content p{
       font-family:var(--ad-serif);
@@ -27,14 +27,14 @@
       font-size: 0.78rem;
       letter-spacing: 0.1em;
       padding: 0 0.7rem 0.5rem 0;
-      border-bottom: 1px solid rgba(128, 128, 128, 0.4);
+      border-bottom: 1px solid rgba(150, 120, 85, 0.42);
       opacity: 0.6;
       white-space: nowrap;
     }
 
     #admissions .member-table td {
       padding: 0.5rem 0.7rem 0.5rem 0;
-      border-bottom: 1px solid rgba(128, 128, 128, 0.16);
+      border-bottom: 1px solid rgba(150, 120, 85, 0.22);
       vertical-align: baseline;
       word-break: break-word;
     }
@@ -45,11 +45,12 @@
     #admissions .member-table tr.cohort th {
       text-align: left;
       padding: 1.35rem 0 0.45rem;
-      font-size: 0.95rem;
+      font-family: var(--font-kai, "Kaiti SC", "STKaiti", "KaiTi", serif);
+      font-size: 1rem;
       font-weight: 600;
-      letter-spacing: 0.06em;
-      border-bottom: 1px solid rgba(128, 128, 128, 0.32);
-      color: inherit;
+      letter-spacing: 0.1em;
+      border-bottom: 1px solid rgba(150, 120, 85, 0.38);
+      color: var(--accent);
     }
     #admissions .member-table tr.cohort th::before {
       content: "";
@@ -72,7 +73,7 @@
     }
   </style>
 
-  <div class="section-heading"><span>04</span><h2 id="title-admissions">团队成员与招生</h2></div>
+  <div class="section-heading"><span>05</span><h2 id="title-admissions">团队成员与招生</h2></div>
 
   <div class="content">
     <section>

@@ -1,19 +1,19 @@
 <!-- 修改本文件即可更新对应区域；请保留原有 id 和标签结构。 -->
 <section class="panel" id="teaching" aria-labelledby="title-teaching">
-  <div class="section-heading"><span>03</span><h2 id="title-teaching">教学与学生培养</h2></div>
+  <div class="section-heading"><span>04</span><h2 id="title-teaching">教学与学生培养</h2></div>
 
   <div class="content">
     <section class="tc-wrap">
       <style>
-        /* ===== 03 教学与学生培养：课程卡片 + 培养工作，仅作用于本面板 ===== */
+        /* ===== 04 教学与学生培养：课程卡片 + 培养工作，仅作用于本面板 ===== */
         .tc-wrap{
-          --tc-line:#e1e7e8;
-          --tc-muted:#647580;
-          --tc-accent:#16736f;
-          --tc-accent-soft:rgba(22,115,111,.10);
-          --tc-grey-soft:rgba(100,117,128,.10);
-          /* 正文宋体：与 01 / 02 / 06 同一字体栈 */
-          --tc-serif:"Songti SC","Noto Serif CJK SC","Noto Serif SC",STSong,"SimSun",serif;
+          --tc-line:#E6D8C4;
+          --tc-muted:#7B6F62;
+          --tc-accent:#9E4630;
+          --tc-accent-soft:rgba(158,70,48,.09);
+          --tc-grey-soft:rgba(140,110,80,.10);
+          /* 正文宋体 + 西文旧式衬线 */
+          --tc-serif:var(--font-song,"Songti SC","STSong","SimSun",serif);
           grid-column:1 / -1;
           width:100%;
         }
@@ -39,21 +39,23 @@
           align-items:baseline; column-gap:12px; row-gap:7px;
           margin:0; padding:13px 18px 14px;
           border:1px solid var(--tc-line); border-radius:5px;
-          background:#fff;
+          background:var(--card,#FFFCF5);
           transition:border-color .2s ease, background-color .2s ease;
         }
-        .tc-wrap .tc-card:hover{border-color:rgba(22,115,111,.38); background:#fbfcfb;}
+        .tc-wrap .tc-card:hover{border-color:rgba(158,70,48,.36); background:#FBF5E9;}
 
         .tc-wrap .tc-num{
           grid-column:1; grid-row:1;
-          font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-          font-size:11px; line-height:1.6; letter-spacing:.14em;
-          color:#9aa8ab;
+          font-family:var(--font-latin,"Iowan Old Style",Palatino,serif);
+          font-style:italic;
+          font-size:12px; line-height:1.6; letter-spacing:.04em;
+          color:#A99A87;
         }
         .tc-wrap .tc-name{
           grid-column:2; grid-row:1;
-          margin:0; font-size:16.5px; font-weight:600; line-height:1.6;
-          letter-spacing:.01em; color:#193244;
+          margin:0; font-family:var(--font-kai,"Kaiti SC","STKaiti","KaiTi",serif);
+          font-size:18px; font-weight:600; line-height:1.6;
+          letter-spacing:.06em; color:var(--ink,#2B2520);
         }
         .tc-wrap .tc-badges{
           grid-column:2; grid-row:2;
@@ -62,18 +64,19 @@
         .tc-wrap .tc-badge{
           display:inline-flex; align-items:center; gap:5px;
           padding:2px 7px 3px; border-radius:3px;
-          font-size:11px; line-height:1.6; letter-spacing:.01em;
+          font-family:var(--tc-serif);
+          font-size:11px; line-height:1.6; letter-spacing:.03em;
           white-space:nowrap;
         }
         .tc-wrap .tc-badge--award{
-          color:#14655f; background:var(--tc-accent-soft); font-weight:600;
+          color:var(--tc-accent); background:var(--tc-accent-soft); font-weight:600;
         }
         .tc-wrap .tc-badge--award::before{
           content:""; width:4px; height:4px; border-radius:50%;
           background:currentColor; opacity:.8;
         }
         .tc-wrap .tc-badge--collab{
-          color:#5f6b70; background:var(--tc-grey-soft); font-weight:400;
+          color:#8A745E; background:var(--tc-grey-soft); font-weight:400;
         }
 
         /* --- 学生培养：类别 + 事实 --- */
@@ -94,9 +97,9 @@
         }
 
         .tc-wrap .tc-note{
-          margin:18px 0 0; font-size:13.2px; line-height:1.85; color:var(--tc-muted);
+          margin:18px 0 0; font-size:13.4px; line-height:1.9; color:var(--tc-muted);
         }
-        .tc-wrap .tc-note a{color:var(--tc-accent); text-decoration:none; border-bottom:1px solid rgba(22,115,111,.28);}
+        .tc-wrap .tc-note a{color:var(--tc-accent); text-decoration:none; border-bottom:1px solid rgba(158,70,48,.3);}
         .tc-wrap .tc-note a:hover{border-bottom-color:currentColor;}
 
         @media (max-width:720px){

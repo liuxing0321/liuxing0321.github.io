@@ -1,18 +1,20 @@
 <!-- 首页四项简介：内容摘自 sections/about.html、teaching.html、profile.html，仅为首页导读；详细内容见各栏目页。 -->
 <style>
   .home{
-    --hi-accent:#1b3a57;
-    --hi-accent-soft:rgba(27,58,87,.06);
-    --hi-line:rgba(120,125,132,.22);
-    --hi-muted:#6f757c;
-    --hi-serif:"Songti SC","Noto Serif CJK SC","Noto Serif SC",STSong,"SimSun",serif;
+    --hi-accent:#9E4630;
+    --hi-accent-soft:rgba(158,70,48,.08);
+    --hi-line:rgba(140,110,80,.22);
+    --hi-muted:#7B6F62;
+    --hi-serif:var(--font-song,"Songti SC","STSong","SimSun",serif);
     margin-top:26px;
   }
   .home .blk{margin:0 0 34px;}
   .home .blk-h{
     display:flex; align-items:center; gap:.55rem;
     margin:0 0 12px; padding-bottom:8px;
-    font-size:1.05rem; font-weight:600; letter-spacing:.05em; line-height:1.4;
+    font-family:var(--font-kai,"Kaiti SC","STKaiti","KaiTi",serif);
+    font-size:1.1rem; font-weight:600; letter-spacing:.08em; line-height:1.4;
+    color:var(--ink);
     border-bottom:1px solid var(--hi-line);
   }
   .home .blk-h::before{content:""; width:3px; height:1.05em; background:var(--hi-accent); border-radius:2px;}
@@ -41,12 +43,12 @@
     content:""; position:absolute; left:0; top:.72em;
     width:5px; height:5px; border-radius:50%; background:var(--hi-accent);
   }
-  .home .courses small{color:var(--hi-muted); font-size:.8rem; font-family:system-ui,sans-serif;}
+  .home .courses small{color:var(--hi-muted); font-size:.8rem; font-family:var(--hi-serif);}
   @media (max-width:700px){
     .home .courses{grid-template-columns:minmax(0,1fr);}
   }
   @media (prefers-color-scheme:dark){
-    .home{--hi-accent:#8fb6d6;--hi-accent-soft:rgba(143,182,214,.12);--hi-line:rgba(210,215,222,.18);--hi-muted:#98a1ab;}
+    .home{--hi-accent:#D9A57E;--hi-accent-soft:rgba(217,165,126,.12);--hi-line:rgba(230,215,195,.18);--hi-muted:#A8967F;}
   }
 </style>
 
@@ -74,6 +76,4 @@
       <li>中国语言的传统、当下与未来</li>
     </ul>
   </div>
-
-
 </section>
