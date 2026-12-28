@@ -40,24 +40,27 @@
   #admissions .member-table td:last-child{color:#6B6861; font-size:0.94em;}
   #admissions .member-table .note{font-size:0.9em; color:#96938C; font-weight:400;}
 
-  #admissions .member-table tr.cohort th{
-    text-align:left;
-    padding:1.5rem 0 0.55rem;
-    font-family:var(--font-sans);
-    font-size:11.5px;
-    font-weight:600;
-    letter-spacing:0.14em;
-    border-bottom:1px solid var(--line,#DFDCD4);
-    color:var(--accent,#E2412F);
+
+
+  /* 年级标签页（与教学课程同款：细线 + 朱砂下划线） */
+  #admissions .ad-sems{
+    display:flex; flex-wrap:wrap; gap:2px 24px;
+    border-bottom:1px solid var(--line,#DFDCD4); margin:0 0 14px; padding:0;
   }
-  #admissions .member-table tr.cohort th::before{
-    content:"";
-    display:inline-block;
-    width:14px; height:1px;
-    margin-right:0.65em;
-    background:currentColor;
-    vertical-align:0.28em;
+  #admissions .ad-sem{
+    appearance:none; -webkit-appearance:none;
+    background:transparent; border:0; border-bottom:2px solid transparent; border-radius:0;
+    padding:3px 0 9px; margin:0 0 -1px;
+    font-family:var(--font-label); font-size:12.5px; font-weight:400;
+    letter-spacing:.04em; color:#6B6861; line-height:1.5;
+    cursor:pointer; transition:color .16s ease,border-color .16s ease;
   }
+  #admissions .ad-sem:hover{color:var(--ink,#121212);}
+  #admissions .ad-sem.is-active{color:var(--ink,#121212); font-weight:500; border-bottom-color:var(--accent,#E2412F);}
+  #admissions .ad-sem:focus-visible{outline:1px solid var(--accent,#E2412F); outline-offset:3px;}
+  #admissions .ad-sem-panel{display:none;}
+  #admissions .ad-sem-panel.is-active{display:block;}
+  #admissions .ad-sem-panel .member-table{margin:0;}
 
   @media (max-width:640px){
     #admissions .member-table{font-size:12.8px;}
@@ -66,6 +69,8 @@
     #admissions .member-table col.col-degree{ width:32%; }
     #admissions .member-table td,
     #admissions .member-table thead th{padding-right:0.45rem;}
+    #admissions .ad-sems{gap:2px 18px; margin-bottom:12px;}
+    #admissions .ad-sem{font-size:12px; padding-bottom:8px;}
   }
 </style>
 
@@ -74,52 +79,109 @@
   <div class="content">
     <section>
       <h2>成员信息</h2>
-      <table class="member-table">
-        <colgroup>
-          <col class="col-name" />
-          <col class="col-major" />
-          <col class="col-degree" />
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col">姓名</th>
-            <th scope="col">专业</th>
-            <th scope="col">层次 / 去向</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="cohort"><th colspan="3" scope="colgroup">2026级</th></tr>
-          <tr><td>牛梓宁</td><td>国际中文教育</td><td>博士研究生</td></tr>
-          <tr><td>朱登伟</td><td>国际中文教育</td><td>硕士研究生</td></tr>
-          <tr><td>沙马木各<span class="note">（彝族）</span></td><td>国际中文教育</td><td>硕士研究生</td></tr>
-          <tr><td>陈宇歆</td><td>国际中文教育</td><td>硕士研究生</td></tr>
-
-          <tr class="cohort"><th colspan="3" scope="colgroup">2025级</th></tr>
-          <tr><td>王昊</td><td>语言学及应用语言学</td><td>硕士研究生</td></tr>
-          <tr><td>李景姗</td><td>语言学及应用语言学</td><td>硕士研究生</td></tr>
-          <tr><td>周子涵</td><td>语言学及应用语言学</td><td>硕士研究生</td></tr>
-          <tr><td>甘丹彤</td><td>语言学及应用语言学</td><td>硕士研究生</td></tr>
-          <tr><td>周莲</td><td>语言学及应用语言学</td><td>硕士研究生</td></tr>
-          <tr><td>赵月卓</td><td>国际中文教育</td><td>硕士研究生</td></tr>
-          <tr><td>肖婧璇</td><td>国际中文教育</td><td>硕士研究生</td></tr>
-          <tr><td>彭畅</td><td>国际中文教育</td><td>硕士研究生</td></tr>
-
-          <tr class="cohort"><th colspan="3" scope="colgroup">2024级</th></tr>
-          <tr><td>余佳玮</td><td>语言学及应用语言学</td><td>硕士研究生</td></tr>
-          <tr><td>苏元珺</td><td>语言学及应用语言学</td><td>硕士研究生</td></tr>
-          <tr><td>向宇涵</td><td>语言学及应用语言学</td><td>硕士研究生</td></tr>
-          <tr><td>房晓雪</td><td>国际中文教育</td><td>硕士研究生</td></tr>
-          <tr><td>杜广玉</td><td>国际中文教育</td><td>硕士研究生</td></tr>
-          <tr><td>陈思燊</td><td>国际中文教育</td><td>硕士研究生</td></tr>
-
-          <tr class="cohort"><th colspan="3" scope="colgroup">2023级</th></tr>
-          <tr><td>李娟鸿</td><td>语言学及应用语言学</td><td>硕士研究生<span class="note">（北京师范大学读博）</span></td></tr>
-          <tr><td>张李红</td><td>语言学及应用语言学</td><td>硕士研究生</td></tr>
-          <tr><td>彭瑞琪</td><td>国际中文教育</td><td>硕士研究生</td></tr>
-          <tr><td>黄劲</td><td>国际中文教育</td><td>硕士研究生</td></tr>
-          <tr><td>阮春龙<span class="note">（越南）</span></td><td>国际中文教育</td><td>硕士研究生</td></tr>
-        </tbody>
-      </table>
+      <div class="ad-terms">
+        <div class="ad-sems" role="tablist" aria-label="年级">
+          <button type="button" class="ad-sem is-active" role="tab" id="ad-tab-2026" aria-controls="ad-panel-2026" aria-selected="true" data-i="2026">2026 级</button>
+          <button type="button" class="ad-sem" role="tab" tabindex="-1" id="ad-tab-2025" aria-controls="ad-panel-2025" aria-selected="false" data-i="2025">2025 级</button>
+          <button type="button" class="ad-sem" role="tab" tabindex="-1" id="ad-tab-2024" aria-controls="ad-panel-2024" aria-selected="false" data-i="2024">2024 级</button>
+          <button type="button" class="ad-sem" role="tab" tabindex="-1" id="ad-tab-2023" aria-controls="ad-panel-2023" aria-selected="false" data-i="2023">2023 级</button>
+        </div>
+        <div class="ad-sem-panel is-active" role="tabpanel" id="ad-panel-2026" aria-labelledby="ad-tab-2026" data-i="2026">
+          <table class="member-table">
+            <colgroup>
+              <col class="col-name" />
+              <col class="col-major" />
+              <col class="col-degree" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">姓名</th>
+                <th scope="col">专业</th>
+                <th scope="col">层次 / 去向</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>牛梓宁</td><td>国际中文教育</td><td>博士研究生</td></tr>
+              <tr><td>朱登伟</td><td>国际中文教育</td><td>硕士研究生</td></tr>
+              <tr><td>沙马木各<span class="note">（彝族）</span></td><td>国际中文教育</td><td>硕士研究生</td></tr>
+              <tr><td>陈宇歆</td><td>国际中文教育</td><td>硕士研究生</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ad-sem-panel" role="tabpanel" id="ad-panel-2025" aria-labelledby="ad-tab-2025" data-i="2025">
+          <table class="member-table">
+            <colgroup>
+              <col class="col-name" />
+              <col class="col-major" />
+              <col class="col-degree" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">姓名</th>
+                <th scope="col">专业</th>
+                <th scope="col">层次 / 去向</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>王昊</td><td>语言学及应用语言学</td><td>硕士研究生</td></tr>
+              <tr><td>李景姗</td><td>语言学及应用语言学</td><td>硕士研究生</td></tr>
+              <tr><td>周子涵</td><td>语言学及应用语言学</td><td>硕士研究生</td></tr>
+              <tr><td>甘丹彤</td><td>语言学及应用语言学</td><td>硕士研究生</td></tr>
+              <tr><td>周莲</td><td>语言学及应用语言学</td><td>硕士研究生</td></tr>
+              <tr><td>赵月卓</td><td>国际中文教育</td><td>硕士研究生</td></tr>
+              <tr><td>肖婧璇</td><td>国际中文教育</td><td>硕士研究生</td></tr>
+              <tr><td>彭畅</td><td>国际中文教育</td><td>硕士研究生</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ad-sem-panel" role="tabpanel" id="ad-panel-2024" aria-labelledby="ad-tab-2024" data-i="2024">
+          <table class="member-table">
+            <colgroup>
+              <col class="col-name" />
+              <col class="col-major" />
+              <col class="col-degree" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">姓名</th>
+                <th scope="col">专业</th>
+                <th scope="col">层次 / 去向</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>余佳玮</td><td>语言学及应用语言学</td><td>硕士研究生</td></tr>
+              <tr><td>苏元珺</td><td>语言学及应用语言学</td><td>硕士研究生</td></tr>
+              <tr><td>向宇涵</td><td>语言学及应用语言学</td><td>硕士研究生</td></tr>
+              <tr><td>房晓雪</td><td>国际中文教育</td><td>硕士研究生</td></tr>
+              <tr><td>杜广玉</td><td>国际中文教育</td><td>硕士研究生</td></tr>
+              <tr><td>陈思燊</td><td>国际中文教育</td><td>硕士研究生</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ad-sem-panel" role="tabpanel" id="ad-panel-2023" aria-labelledby="ad-tab-2023" data-i="2023">
+          <table class="member-table">
+            <colgroup>
+              <col class="col-name" />
+              <col class="col-major" />
+              <col class="col-degree" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">姓名</th>
+                <th scope="col">专业</th>
+                <th scope="col">层次 / 去向</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>李娟鸿</td><td>语言学及应用语言学</td><td>硕士研究生<span class="note">（北京师范大学读博）</span></td></tr>
+              <tr><td>张李红</td><td>语言学及应用语言学</td><td>硕士研究生</td></tr>
+              <tr><td>彭瑞琪</td><td>国际中文教育</td><td>硕士研究生</td></tr>
+              <tr><td>黄劲</td><td>国际中文教育</td><td>硕士研究生</td></tr>
+              <tr><td>阮春龙<span class="note">（越南）</span></td><td>国际中文教育</td><td>硕士研究生</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
     <section>

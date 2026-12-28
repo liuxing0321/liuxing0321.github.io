@@ -35,30 +35,48 @@
   Promise.all(slots.map(load)).then(followHash);
   window.addEventListener('hashchange', followHash);
 
-  /* 教学课程：学期标签页切换（栏目为异步注入，故用事件委托） */
-  function activateTerm(tab, focus) {
-    const root = tab.closest('.tc-terms');
-    if (!root) return;
+  /* 标签页切换：教学课程（学期）与团队年级（栏目为异步注入，故用事件委托） */
+  const TAB_SETS = [
+    { root: '.tc-terms', tab: '.tc-sem', panel: '.tc-sem-panel' },
+    { root: '.ad-terms', tab: '.ad-sem', panel: '.ad-sem-panel' }
+  ];
+  function findTabSet(el) {
+    if (!(el instanceof Element)) return null;
+    for (const set of TAB_SETS) {
+      const root = el.closest(set.root);
+      if (root) return { set, root };
+    }
+    return null;
+  }
+  function activateTab(tab, focus) {
+    const found = findTabSet(tab);
+    if (!found) return;
+    const { set, root } = found;
     const i = tab.getAttribute('data-i');
-    root.querySelectorAll('.tc-sem').forEach((b) => {
+    root.querySelectorAll(set.tab).forEach((b) => {
       const on = b === tab;
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
       b.tabIndex = on ? 0 : -1;
       if (on && focus) b.focus();
     });
-    root.querySelectorAll('.tc-sem-panel').forEach((p) => {
+    root.querySelectorAll(set.panel).forEach((p) => {
       p.classList.toggle('is-active', p.getAttribute('data-i') === i);
     });
   }
   document.addEventListener('click', (event) => {
-    const tab = event.target.closest('.tc-sem');
-    if (tab) activateTerm(tab, false);
+    const found = findTabSet(event.target);
+    if (!found) return;
+    const tab = event.target.closest(found.set.tab);
+    if (tab) activateTab(tab, false);
   });
   document.addEventListener('keydown', (event) => {
-    const tab = event.target.closest('.tc-sem');
+    const found = findTabSet(event.target);
+    if (!found) return;
+    const tab = event.target.closest(found.set.tab);
     if (!tab) return;
-    const tabs = [...tab.closest('.tc-sems').querySelectorAll('.tc-sem')];
+    const { set, root } = found;
+    const tabs = [...root.querySelectorAll(set.tab)];
     const idx = tabs.indexOf(tab);
     let next = -1;
     if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (idx + 1) % tabs.length;
@@ -67,6 +85,6 @@
     else if (event.key === 'End') next = tabs.length - 1;
     if (next < 0) return;
     event.preventDefault();
-    activateTerm(tabs[next], true);
+    activateTab(tabs[next], true);
   });
 })();
