@@ -103,8 +103,47 @@
   }
   .tc-wrap .tc-note a:hover{color:var(--tc-accent); border-bottom-color:currentColor;}
 
+  /* --- 教学课程：学期标签页 + 课程名单 --- */
+  .tc-wrap .tc-terms-note{
+    margin:0 0 14px; font-size:12.5px; line-height:1.9; color:var(--tc-faint);
+  }
+  .tc-wrap .tc-sems{
+    display:flex; flex-wrap:wrap; gap:2px 24px;
+    border-bottom:1px solid var(--tc-line); margin:0 0 20px; padding:0;
+  }
+  .tc-wrap .tc-sem{
+    appearance:none; -webkit-appearance:none;
+    background:transparent; border:0; border-bottom:2px solid transparent; border-radius:0;
+    padding:3px 0 9px; margin:0 0 -1px;
+    font-family:var(--font-label); font-size:12.5px; font-weight:400;
+    letter-spacing:.04em; color:var(--tc-muted); line-height:1.5;
+    cursor:pointer; transition:color .16s ease,border-color .16s ease;
+  }
+  .tc-wrap .tc-sem:hover{color:var(--ink);}
+  .tc-wrap .tc-sem.is-active{color:var(--ink); font-weight:500; border-bottom-color:var(--tc-accent);}
+  .tc-wrap .tc-sem:focus-visible{outline:1px solid var(--tc-accent); outline-offset:3px;}
+  .tc-wrap .tc-sem-panel{display:none;}
+  .tc-wrap .tc-sem-panel.is-active{display:block;}
+  .tc-wrap .tc-course-list{
+    list-style:none; margin:0; padding:0;
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:36px;
+  }
+  .tc-wrap .tc-course-list li{
+    position:relative; margin:0; padding:8px 0 9px 15px;
+    font-size:14.5px; line-height:1.8; letter-spacing:.02em; color:var(--ink);
+    border-bottom:1px solid var(--tc-line-soft);
+  }
+  .tc-wrap .tc-course-list li:last-child{border-bottom-color:var(--tc-line);}
+  .tc-wrap .tc-course-list li::before{
+    content:""; position:absolute; left:0; top:19px; width:6px; height:1px; background:var(--tc-accent);
+  }
+
   @media (max-width:720px){
     .tc-wrap .tc-grid{grid-template-columns:minmax(0,1fr); column-gap:0;}
+    .tc-wrap .tc-sems{gap:2px 18px; margin-bottom:16px;}
+    .tc-wrap .tc-sem{font-size:12px; padding-bottom:8px;}
+    .tc-wrap .tc-course-list{grid-template-columns:minmax(0,1fr); column-gap:0;}
+
     .tc-wrap .tc-card{padding:13px 0 14px; column-gap:8px;}
     .tc-wrap .tc-name{font-size:16px;}
     .tc-wrap .tc-rows > li{grid-template-columns:4.8rem minmax(0,1fr); column-gap:.8rem; font-size:14px;}
@@ -136,6 +175,57 @@
           <p class="tc-badges"><span class="tc-badge tc-badge--collab">与齐晓燕老师合作开设</span></p>
         </li>
       </ul>
+
+      <h2 id="teaching-courses">教学课程</h2>
+      <p class="tc-terms-note">2021 年秋季学期至 2026 年秋季学期开设的课程，按学期查看。</p>
+      <div class="tc-terms">
+        <div class="tc-sems" role="tablist" aria-label="开设学期">
+          <button type="button" class="tc-sem" role="tab" tabindex="-1" id="tc-sem-tab-0" aria-controls="tc-sem-0" aria-selected="false" data-i="0">2021 秋</button>
+          <button type="button" class="tc-sem" role="tab" tabindex="-1" id="tc-sem-tab-1" aria-controls="tc-sem-1" aria-selected="false" data-i="1">2022 春</button>
+          <button type="button" class="tc-sem" role="tab" tabindex="-1" id="tc-sem-tab-2" aria-controls="tc-sem-2" aria-selected="false" data-i="2">2022 秋</button>
+          <button type="button" class="tc-sem" role="tab" tabindex="-1" id="tc-sem-tab-3" aria-controls="tc-sem-3" aria-selected="false" data-i="3">2023 春</button>
+          <button type="button" class="tc-sem" role="tab" tabindex="-1" id="tc-sem-tab-4" aria-controls="tc-sem-4" aria-selected="false" data-i="4">2023 秋</button>
+          <button type="button" class="tc-sem" role="tab" tabindex="-1" id="tc-sem-tab-5" aria-controls="tc-sem-5" aria-selected="false" data-i="5">2024 春</button>
+          <button type="button" class="tc-sem" role="tab" tabindex="-1" id="tc-sem-tab-6" aria-controls="tc-sem-6" aria-selected="false" data-i="6">2024 秋</button>
+          <button type="button" class="tc-sem" role="tab" tabindex="-1" id="tc-sem-tab-7" aria-controls="tc-sem-7" aria-selected="false" data-i="7">2025 春</button>
+          <button type="button" class="tc-sem" role="tab" tabindex="-1" id="tc-sem-tab-8" aria-controls="tc-sem-8" aria-selected="false" data-i="8">2025 秋</button>
+          <button type="button" class="tc-sem" role="tab" tabindex="-1" id="tc-sem-tab-9" aria-controls="tc-sem-9" aria-selected="false" data-i="9">2026 春</button>
+          <button type="button" class="tc-sem is-active" role="tab" id="tc-sem-tab-10" aria-controls="tc-sem-10" aria-selected="true" data-i="10">2026 秋</button>
+        </div>
+        <div class="tc-sem-panel" role="tabpanel" id="tc-sem-0" aria-labelledby="tc-sem-tab-0" data-i="0">
+          <ul class="tc-course-list"><li>语法学</li><li>语义学（研）</li></ul>
+        </div>
+        <div class="tc-sem-panel" role="tabpanel" id="tc-sem-1" aria-labelledby="tc-sem-tab-1" data-i="1">
+          <ul class="tc-course-list"><li>中国语文-自然语言与语言处理</li><li>教学调查与分析（研）</li></ul>
+        </div>
+        <div class="tc-sem-panel" role="tabpanel" id="tc-sem-2" aria-labelledby="tc-sem-tab-2" data-i="2">
+          <ul class="tc-course-list"><li>语法学</li><li>语言类型学</li><li>中国语文-自然语言与语言处理</li></ul>
+        </div>
+        <div class="tc-sem-panel" role="tabpanel" id="tc-sem-3" aria-labelledby="tc-sem-tab-3" data-i="3">
+          <ul class="tc-course-list"><li>语法学</li><li>现代汉语（二）</li></ul>
+        </div>
+        <div class="tc-sem-panel" role="tabpanel" id="tc-sem-4" aria-labelledby="tc-sem-tab-4" data-i="4">
+          <ul class="tc-course-list"><li>现代汉语（一）</li><li>中国语文-自然语言与语言处理</li><li>语义学（研）</li></ul>
+        </div>
+        <div class="tc-sem-panel" role="tabpanel" id="tc-sem-5" aria-labelledby="tc-sem-tab-5" data-i="5">
+          <ul class="tc-course-list"><li>语法学</li><li>现代汉语（二）</li><li>中国语文-自然语言与语言处理</li><li>应用写作技能与规范（在线课程）</li></ul>
+        </div>
+        <div class="tc-sem-panel" role="tabpanel" id="tc-sem-6" aria-labelledby="tc-sem-tab-6" data-i="6">
+          <ul class="tc-course-list"><li>现代汉语（一）</li><li>中国语言的传统、当下与未来</li><li>语义学（研）</li></ul>
+        </div>
+        <div class="tc-sem-panel" role="tabpanel" id="tc-sem-7" aria-labelledby="tc-sem-tab-7" data-i="7">
+          <ul class="tc-course-list"><li>语法学</li><li>现代汉语（二）</li><li>中国语文-自然语言与语言处理</li><li>中国语言的传统、当下与未来</li></ul>
+        </div>
+        <div class="tc-sem-panel" role="tabpanel" id="tc-sem-8" aria-labelledby="tc-sem-tab-8" data-i="8">
+          <ul class="tc-course-list"><li>现代汉语（一）</li><li>语法学</li><li>中国语文-自然语言与语言处理</li><li>中国语言的传统、当下与未来</li></ul>
+        </div>
+        <div class="tc-sem-panel" role="tabpanel" id="tc-sem-9" aria-labelledby="tc-sem-tab-9" data-i="9">
+          <ul class="tc-course-list"><li>语法学</li><li>中国语文-自然语言与语言处理</li><li>中国语言的传统、当下与未来</li><li>学年论文</li><li>语义学（研）</li><li>语言学前沿（研）</li><li>国外汉语课堂教学案例（研）</li></ul>
+        </div>
+        <div class="tc-sem-panel is-active" role="tabpanel" id="tc-sem-10" aria-labelledby="tc-sem-tab-10" data-i="10">
+          <ul class="tc-course-list"><li>语言实践及实习（三）</li><li>语言实践及实习（一）</li><li>语法学</li><li>中国语文-自然语言与语言处理</li><li>中国语言的传统、当下与未来（思政）</li><li>学术规范与论文写作（人文学院）（研）</li><li>国际中文教育学科体系与发展前沿（研）</li><li>国际中文教育与人类命运共同体建设（研）</li></ul>
+        </div>
+      </div>
 
 
       <h2>学生培养</h2>
