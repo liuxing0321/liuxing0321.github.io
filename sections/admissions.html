@@ -62,6 +62,41 @@
   #admissions .ad-sem-panel.is-active{display:block;}
   #admissions .ad-sem-panel .member-table{margin:0;}
 
+
+  /* 师门相册 · 散落叠放（成员表下方，小体量；悬停抽起 / 点击看大图） */
+  #admissions .al-head{
+    display:flex; align-items:baseline; justify-content:space-between; gap:16px;
+    max-width:320px; margin:1.25rem 0 .65rem 4px;
+  }
+  #admissions .al-title{
+    margin:0; font-family:var(--font-sans); font-size:11.5px; font-weight:600;
+    letter-spacing:.18em; line-height:1.5; color:var(--ink); white-space:nowrap;
+  }
+  #admissions .al-title::before{
+    content:""; display:inline-block; width:6px; height:6px; margin-right:7px;
+    background:var(--accent,#E2412F); vertical-align:.05em;
+  }
+  #admissions .al-meta{
+    font-family:var(--font-label); font-size:10.5px; letter-spacing:.05em;
+    color:#96938C; white-space:nowrap;
+  }
+  #admissions .al-pile{position:relative; height:156px; max-width:318px; margin-left:4px;}
+  #admissions .al-pic{
+    position:absolute; left:calc(var(--i) * 46px); top:calc(6px + var(--t) * 8px);
+    width:150px; height:112px; padding:5px; background:#fff;
+    border:1px solid var(--line-soft,#E8E5DE); line-height:0;
+    box-shadow:0 1px 2px rgba(20,18,15,.06);
+    transform:rotate(var(--r)); transform-origin:50% 80%;
+    transition:transform .22s ease, box-shadow .22s ease;
+    z-index:calc(var(--i) + 1);
+  }
+  #admissions .al-pic img{display:block; width:100%; height:100%; object-fit:cover;}
+  #admissions .al-pic:hover, #admissions .al-pic:focus-visible{
+    transform:translateY(-10px) rotate(0deg) scale(1.04);
+    box-shadow:0 10px 22px rgba(20,18,15,.18); z-index:10;
+  }
+  #admissions .al-pic:focus-visible{outline:2px solid var(--accent,#E2412F); outline-offset:3px;}
+
   @media (max-width:640px){
     #admissions .member-table{font-size:12.8px;}
     #admissions .member-table col.col-name  { width:30%; }
@@ -71,6 +106,10 @@
     #admissions .member-table thead th{padding-right:0.45rem;}
     #admissions .ad-sems{gap:2px 18px; margin-bottom:12px;}
     #admissions .ad-sem{font-size:12px; padding-bottom:8px;}
+    #admissions .al-head{max-width:262px; margin-top:1.1rem;}
+    #admissions .al-hover{display:none;}
+    #admissions .al-pile{height:132px; max-width:262px;}
+    #admissions .al-pic{left:calc(var(--i) * 34px); width:124px; height:93px; padding:4px;}
   }
 </style>
 
@@ -181,6 +220,16 @@
             </tbody>
           </table>
         </div>
+      </div>
+      <div class="al-head">
+        <h3 class="al-title">师门相册</h3>
+        <span class="al-meta"><span class="al-hover">悬停抽起 · </span>点击看大图</span>
+      </div>
+      <div class="al-pile">
+        <a class="al-pic" style="--i:0;--t:0;--r:-6deg" href="assets/images/shimen-01.jpg" target="_blank" rel="noopener" aria-label="查看第 1 张大图：师门出游合影"><img src="assets/images/shimen-01.jpg" width="1200" height="900" alt="师门出游合影：七位师生在假山瀑布前，两位同学手持卷轴" loading="lazy"></a>
+        <a class="al-pic" style="--i:1;--t:1;--r:3deg" href="assets/images/shimen-02.jpg" target="_blank" rel="noopener" aria-label="查看第 2 张大图：师门室内合影"><img src="assets/images/shimen-02.jpg" width="1200" height="900" alt="师门室内合影：十余位师生在会议室，前排一位老师手捧花束" loading="lazy"></a>
+        <a class="al-pic" style="--i:2;--t:0;--r:-2deg" href="assets/images/shimen-03.jpg" target="_blank" rel="noopener" aria-label="查看第 3 张大图：毕业合影"><img src="assets/images/shimen-03.jpg" width="1200" height="900" alt="毕业合影：老师与四位身穿学位服的学生合影" loading="lazy"></a>
+        <a class="al-pic" style="--i:3;--t:1;--r:5deg" href="assets/images/shimen-04.jpg" target="_blank" rel="noopener" aria-label="查看第 4 张大图：师门聚会自拍合影"><img src="assets/images/shimen-04.jpg" width="1200" height="900" alt="师门聚会自拍合影：十余位师生在走廊里自拍" loading="lazy"></a>
       </div>
     </section>
 
