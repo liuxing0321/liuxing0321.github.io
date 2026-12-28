@@ -123,10 +123,28 @@
     color:var(--wb-faint);
   }
 
+
+  /* 学术著作 · 核心观点（书页题记式） */
+  .wb-wrap .wb-core{margin-top:1.6rem;}
+  .wb-wrap .wb-core-lead{margin:0 0 .9rem;font-size:14.2px;line-height:2.05;letter-spacing:.012em;color:#2A2825;}
+  .wb-wrap .wb-core-quote{position:relative;margin:0 0 1.5rem;padding:0 0 0 2.2rem;}
+  .wb-wrap .wb-core-quote::before{content:"\201C";position:absolute;left:0;top:-.1em;font-family:Georgia,"Times New Roman","Songti SC",serif;font-size:40px;line-height:.9;color:var(--wb-accent);}
+  .wb-wrap .wb-core-en{margin:0;font-family:Georgia,"Times New Roman","Songti SC",serif;font-size:15px;line-height:1.86;letter-spacing:.004em;color:#232120;}
+  .wb-wrap .wb-core-src{margin:.55rem 0 0;font-family:var(--font-label);font-size:11px;letter-spacing:.05em;color:var(--wb-faint);}
+  .wb-wrap .wb-core-body{margin:0;font-size:14.2px;line-height:2.05;letter-spacing:.012em;text-align:justify;text-justify:inter-ideograph;color:#2A2825;}
+  .wb-wrap .wb-core-fig{margin:2.2rem auto 0;max-width:676px;}
+  .wb-wrap .wb-core-plate{border:1px solid var(--wb-line);background:#fff;padding:17px;}
+  .wb-wrap .wb-core-plate img{display:block;width:100%;height:auto;}
+  .wb-wrap .wb-core-cap{margin:.8rem 0 0;font-size:11.5px;letter-spacing:.04em;color:#8A867F;text-align:center;}
+  .wb-wrap .wb-core-zoom{font-family:var(--font-label);font-size:11px;letter-spacing:.04em;white-space:nowrap;}
+
   @media (max-width:560px){
     .wb-wrap .wb-list > li{grid-template-columns:3.4rem minmax(0,1fr); column-gap:.65rem;}
     .wb-wrap .wb-title{font-size:14.4px;}
     .wb-wrap .wb-intro{font-size:13.8px; padding-left:1rem; margin-bottom:1.8rem;}
+    .wb-wrap .wb-core-quote{padding-left:1.7rem;}
+    .wb-wrap .wb-core-en{font-size:14px;}
+    .wb-wrap .wb-core-plate{padding:12px;}
   }
 </style>
 
@@ -257,6 +275,19 @@
       <div class="wb-book">
         <p class="wb-book-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/zzcg/2380109/content/7245.htm#zzcg">复数的多样性与统一性——基于赣语宜春话的个案研究</a></p>
         <p class="wb-book-meta"><span class="wb-tag">专著</span>中国社会科学出版社 · 北京</p>
+      </div>
+
+      <div class="wb-core">
+        <p class="wb-core-lead">正如18世纪苏格兰哲学家休谟（Hume 1739：1711-1776）在谈到人类心智如何从一个观点进行到下一个观点时说：</p>
+        <blockquote class="wb-core-quote">
+          <p class="wb-core-en">Were ideas entirely loose and unconnected, chance alone woul’d join them; and ‘tis impossible [that] the same simple ideas should fall regularly into complex ones (as they commonly do) without some bond of union among them, some associating quality, by which one idea naturally introduces another. … The qualities from which this association arises, and by which the mind is[,] after this manner[,] convey’d from one idea to another, are three, viz. Resemblance, Contiguity in time or place, and Cause and Effect.</p>
+          <p class="wb-core-src">（Hume 1739，转引自Moravcsik 2003）</p>
+        </blockquote>
+        <p class="wb-core-body">“谓词型”和“论元型”这两类复数的类型反映了人类认知世界的“复数”时的两种模式，与休谟提到观点（idea）之间的Resemblance（相似性）和Contiguity（整体性）两个概念基本一致：基于“相似性”或“类”与“表征”关系的“分类学”（taxonomy）以及基于整体与部分关系的“分体学”（partonomy）。“谓词型”复数是基于“分类学”的，要求集合中成员具有相似性；而“论元型”复数是基于“分体学”的，要求集合构成一个具有一定的整体性，侧重于集合成员之间的联系，基于整体和部分关系构建。从这个意义上说，类和整体都要求大于一个个体/部分，复数可能并不是原生的语义范畴，只是表类和表整体这两种机制的副产品。</p>
+        <figure class="wb-core-fig">
+          <div class="wb-core-plate"><img src="assets/images/book-models.jpg" width="640" height="480" alt="复数类型与算子示意图：群体算子（宜春话“几个”）、最大化算子（普通话“们”、成都话“些”、宜春话“俚”）、加合与切分算子（英语 -s、宜春话“家伙”）、切分算子（宜春话“唧”）" loading="lazy"></div>
+          <figcaption class="wb-core-cap">图 1　复数类型与算子（引自拙著）　<a class="wb-core-zoom" href="assets/images/book-models.jpg" target="_blank" rel="noopener">查看大图</a></figcaption>
+        </figure>
       </div>
 
       <h2 class="wb-sub">教学项目</h2>
