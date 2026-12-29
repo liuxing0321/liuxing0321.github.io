@@ -103,6 +103,16 @@
   }
   .wb-wrap .wb-tag--key{color:var(--wb-key-fg); background:var(--wb-key-bg); border-color:var(--wb-key-bg);}
 
+  /* 代表作徽标：朱砂实底 + 五角星 */
+  .wb-wrap .wb-rep{
+    color:#fff; background:#D63A29; border-color:#D63A29;
+    font-weight:600; letter-spacing:.08em; padding:.05rem .5rem .08rem;
+  }
+  .wb-wrap .wb-rep .wb-star{
+    display:inline-block; margin-right:.3em;
+    font-size:11px; line-height:1; transform:translateY(.04em);
+  }
+
   .wb-wrap .wb-book{
     padding:1rem 1.2rem; border:1px solid var(--ink);
     background:transparent; border-radius:0;
@@ -210,6 +220,12 @@
     color:#2A2825; text-align:justify; text-justify:inter-ideograph;
   }
   .wb-wrap .pp-memo{color:#232120;}
+  .wb-wrap .pp-abs-en{
+    margin-top:.55rem;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:12.6px; line-height:1.85; letter-spacing:.005em; color:#4F4C47;
+  }
+  .wb-wrap .pp-memo.is-pending{color:var(--wb-faint); font-size:12.6px; letter-spacing:.02em;}
   .wb-wrap .pp-keywords{display:flex; flex-wrap:wrap; gap:.35rem .6rem; margin:0; padding:.15rem 0 0;}
   .wb-wrap .pp-keywords span{
     font-size:12px; line-height:1.8; color:#4F4C47; letter-spacing:.04em;
@@ -276,9 +292,24 @@
           <div>
             <p class="wb-kws"><span>数范畴</span><span>指称</span><span>汉英对比</span></p>
             <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/171503.htm#lwcg">从汉语弱论元名词看汉英光杆名词的数和指称</a></p>
-            <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星、李娟鸿 ·《外国语》2026(5): 34–43</p>
+            <p class="wb-meta"><span class="wb-tag wb-rep"><span class="wb-star" aria-hidden="true">★</span>代表作</span><span class="wb-tag">CSSCI</span>刘星、李娟鸿 ·《外国语》2026(5): 34–43</p>
             <button type="button" class="pp-toggle" aria-expanded="false" aria-controls="pp-01"><span class="pp-toggle-i" aria-hidden="true"></span><span class="pp-open-t">摘要与手记</span><span class="pp-close-t">收起</span></button>
-            <div class="pp-panel" id="pp-01" hidden><p class="pp-empty">内容摘要与作者手记正在整理中。</p></div>
+            <div class="pp-panel" id="pp-01" hidden>
+              <dl class="pp-doc">
+                <div class="pp-row">
+                  <dt>内容摘要</dt>
+                  <dd><p class="pp-abs">汉语光杆名词能够自由充当主宾语等论元性成分是语言学界的共识，是研究汉语名词可数性、量词、复数、限定等范畴的基点。但近年研究表明，汉语存在一定比例难以充当论元的弱论元名词。通过对汉语弱论元名词的语义考察，文章提出汉语弱论元名词语义上表单数，有“总和名词”“总类名词”和“单位名词”三大类。与英语一样，单数的汉语弱论元名词不能够出现在论元位置，默认做谓词，语义类型为&lt;e, t&gt;。基于此，文章重新思考了Chierchia（1998a）将汉语光杆名词统一处理为[+论元，-谓词]的分析，与之相反，认为可以将汉语名词统一处理为谓词；而英语则是一种[+论元，+谓词]型语言，光杆不可数名词默认为论元，可数名词为谓词。</p></dd>
+                </div>
+                <div class="pp-row">
+                  <dt>关键词</dt>
+                  <dd><p class="pp-keywords"><span>弱论元名词</span><span>光杆名词</span><span>论元</span><span>谓词</span></p></dd>
+                </div>
+                <div class="pp-row is-memo">
+                  <dt>作者手记</dt>
+                  <dd><p class="pp-memo">这篇文章与世界上最顶级的语义学家 Chierchia 先生争论汉语光杆名词的性质问题。他的研究结论几乎已经成为世界范围内关于汉语光杆名词性质的公论，引用量五千多次——这在理论语言学界是了不得的引用量。而汉语光杆名词的性质是基础问题，非常重要，决定了后续很多研究的思路。我的观点和他相反，不知道能不能受到学界公认，期待大家阅读批评指正。</p></dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </li>
         <li>
@@ -288,7 +319,22 @@
             <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/171259.htm#lwcg">现实—非现实范畴与汉语限定副词的内部分化——从“光”和“只”的差异谈起</a></p>
             <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星、李娟鸿 ·《汉语学习》2026(3): 45–54</p>
             <button type="button" class="pp-toggle" aria-expanded="false" aria-controls="pp-02"><span class="pp-toggle-i" aria-hidden="true"></span><span class="pp-open-t">摘要与手记</span><span class="pp-close-t">收起</span></button>
-            <div class="pp-panel" id="pp-02" hidden><p class="pp-empty">内容摘要与作者手记正在整理中。</p></div>
+            <div class="pp-panel" id="pp-02" hidden>
+              <dl class="pp-doc">
+                <div class="pp-row">
+                  <dt>内容摘要</dt>
+                  <dd><p class="pp-abs">本文以“光”和“只”的用法对立为切入点，引入“现实”与“非现实”范畴，从时间、情态、语用三个维度入手，系统考察汉语限定副词内部的差异和分类问题。“光”“净”“仅”“单”等副词依赖现实性情态语境，基本排斥非现实语境；而“只”则兼容现实—非现实语境。基于上述分化，本文提出“非现实性敏感副词”这一副词次类，“现实—非现实”范畴的分化可能根植于语法化历程的差异，语法化程度对情态自由度起到正向影响。</p></dd>
+                </div>
+                <div class="pp-row">
+                  <dt>关键词</dt>
+                  <dd><p class="pp-keywords"><span>限定副词</span><span>现实—非现实</span><span>情态</span><span>语法化</span></p></dd>
+                </div>
+                <div class="pp-row is-memo">
+                  <dt>作者手记</dt>
+                  <dd><p class="pp-memo is-pending">作者手记正在整理中。</p></dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </li>
         <li>
@@ -306,9 +352,24 @@
           <div>
             <p class="wb-kws"><span>数范畴</span><span>人称代词</span><span>语言类型学</span></p>
             <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112507.htm#lwcg">复数分裂与人称代词复数的类型</a></p>
-            <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星 ·《语言科学》2024(4): 382–395</p>
+            <p class="wb-meta"><span class="wb-tag wb-rep"><span class="wb-star" aria-hidden="true">★</span>代表作</span><span class="wb-tag">CSSCI</span>刘星 ·《语言科学》2024(4): 382–395；后续研究录用于《语言研究》</p>
             <button type="button" class="pp-toggle" aria-expanded="false" aria-controls="pp-04"><span class="pp-toggle-i" aria-hidden="true"></span><span class="pp-open-t">摘要与手记</span><span class="pp-close-t">收起</span></button>
-            <div class="pp-panel" id="pp-04" hidden><p class="pp-empty">内容摘要与作者手记正在整理中。</p></div>
+            <div class="pp-panel" id="pp-04" hidden>
+              <dl class="pp-doc">
+                <div class="pp-row">
+                  <dt>内容摘要</dt>
+                  <dd><p class="pp-abs">赣语宜春话中能用在人称代词后的复数标记有“俚”和“几个”两个，二者有一系列语义差异且共现时只有“代词+俚+几个”的语序。考察后发现，“俚”的语义是“最大化算子”，作用于语境中符合描述的最大个体，构成有定的复数个体。“几个”是“群体算子”，作用是将有定的复数个体再次“打包”成一个整体。在复数分裂理论下，“俚”和“几个”代表了复数标记两种新的不同类型，占据不同的句法位置。</p></dd>
+                </div>
+                <div class="pp-row">
+                  <dt>关键词</dt>
+                  <dd><p class="pp-keywords"><span>复数分裂</span><span>人称代词</span><span>复数标记</span><span>语义类型</span></p></dd>
+                </div>
+                <div class="pp-row is-memo">
+                  <dt>作者手记</dt>
+                  <dd><p class="pp-memo">这篇文章集中反映了我对“复数”这个概念的认识：复数并不是原生的语义范畴，只是表“类”和表“整体”两种机制的副产品。因为表类和表整体都要求大于一个个体／部分，因此看上去就是复数。所谓复数的各种句法语义特征，都源于“类”和“整体”的要求；复数的类型，来源于“类—例”（type-token）和“整体—部分”（part-whole）这两种基础机制，可以用其他的语义学范畴解释。这个观点有点激进，但我觉得是有道理的。</p></dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </li>
         <li>
@@ -316,9 +377,24 @@
           <div>
             <p class="wb-kws"><span>赣语研究</span><span>数范畴</span><span>小称</span></p>
             <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112504.htm#lwcg">赣语宜春话小称来源的复数标记“唧”——兼谈小称、量词与复数标记的关系</a></p>
-            <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星 ·《当代语言学》2023(3): 434–452</p>
+            <p class="wb-meta"><span class="wb-tag wb-rep"><span class="wb-star" aria-hidden="true">★</span>代表作</span><span class="wb-tag">CSSCI</span>刘星 ·《当代语言学》2023(3): 434–452</p>
             <button type="button" class="pp-toggle" aria-expanded="false" aria-controls="pp-05"><span class="pp-toggle-i" aria-hidden="true"></span><span class="pp-open-t">摘要与手记</span><span class="pp-close-t">收起</span></button>
-            <div class="pp-panel" id="pp-05" hidden><p class="pp-empty">内容摘要与作者手记正在整理中。</p></div>
+            <div class="pp-panel" id="pp-05" hidden>
+              <dl class="pp-doc">
+                <div class="pp-row">
+                  <dt>内容摘要</dt>
+                  <dd><p class="pp-abs">本文介绍了一种类型学上罕见的语言现象：小称发展为复数标记。赣语宜春话中，小称标记“唧”的小称义被语境取消后，名词强制表达复数意义。通过跨语言比较，我们发现一些语言中大称标记也可以表复数，小称标记可以用作量词或者表达“量”特征。本文提出，小称表复数的根源在于小称标记具有“个体化”功能，与量词和复数标记功能相同。不同语言中的小称是充当量词还是复数标记，只是个体化这一抽象功能实现方式的差异。</p></dd>
+                </div>
+                <div class="pp-row">
+                  <dt>关键词</dt>
+                  <dd><p class="pp-keywords"><span>小称</span><span>大称</span><span>复数标记</span><span>量词</span><span>宜春话</span></p></dd>
+                </div>
+                <div class="pp-row is-memo">
+                  <dt>作者手记</dt>
+                  <dd><p class="pp-memo">这篇文章第一次系统地揭示了小称、复数和量词的关系。此前的研究分别发现了量词和复数的关系（Chierchia 1998、Borer 2005 等）、量词和小称的关系（Ott 2001、Wiltschko 2006 等），我正好把小称与复数这条边补上——用的是咱们汉语的材料。个人觉得理论价值比较重要，就算放在世界范围内也是有价值的研究。</p></dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </li>
         <li>
@@ -326,9 +402,24 @@
           <div>
             <p class="wb-kws"><span>交互主观性</span><span>副词</span><span>句法</span></p>
             <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112505.htm#lwcg">从交互性看评价句中程度副词与“的”“了”的共现问题</a></p>
-            <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星、龚成龙 ·《世界汉语教学》2023(4): 492–504</p>
+            <p class="wb-meta"><span class="wb-tag wb-rep"><span class="wb-star" aria-hidden="true">★</span>代表作</span><span class="wb-tag">CSSCI</span>刘星、龚成龙 ·《世界汉语教学》2023(4): 492–504</p>
             <button type="button" class="pp-toggle" aria-expanded="false" aria-controls="pp-06"><span class="pp-toggle-i" aria-hidden="true"></span><span class="pp-open-t">摘要与手记</span><span class="pp-close-t">收起</span></button>
-            <div class="pp-panel" id="pp-06" hidden><p class="pp-empty">内容摘要与作者手记正在整理中。</p></div>
+            <div class="pp-panel" id="pp-06" hidden>
+              <dl class="pp-doc">
+                <div class="pp-row">
+                  <dt>内容摘要</dt>
+                  <dd><p class="pp-abs">本研究从交互性角度，讨论评价句式“程度副词+形容词+（的/了）”中程度副词与语气词的共现问题。文章认为，评价句的三种句式、程度副词和语气词“的/了”基于交互性构成相互选择和配合的关系。不加语气词的评价句表达命题，倾向于出现在正式的弱交互语体中。加语气词“的”的形式表达交互中的言者立场，从言者角度对命题进行确认；加“了”则是表达听者立场，具有拉近与听者距离，寻求认同，建立同盟关系的功能，二者常出现在非正式的强交互语体中。</p></dd>
+                </div>
+                <div class="pp-row">
+                  <dt>关键词</dt>
+                  <dd><p class="pp-keywords"><span>交互性</span><span>互动语法</span><span>立场</span><span>语气词“的/了”</span></p></dd>
+                </div>
+                <div class="pp-row is-memo">
+                  <dt>作者手记</dt>
+                  <dd><p class="pp-memo">这篇文章是与一位本科生合作的（他帮我做数据统计），发表在国际中文教育的顶级期刊。主要价值在于引入了我很喜欢的一位语言学家 Martina Wiltschko 的研究，讨论交互性的句法层次问题——她是一位非常有个性和审美的语言学家。</p></dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </li>
         <li>
@@ -338,7 +429,22 @@
             <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112506.htm#lwcg">赣语宜春话中句末“就是”的特殊用法及演变模式</a></p>
             <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星 ·《汉语史与汉藏语研究》2023(2): 247–265+297</p>
             <button type="button" class="pp-toggle" aria-expanded="false" aria-controls="pp-07"><span class="pp-toggle-i" aria-hidden="true"></span><span class="pp-open-t">摘要与手记</span><span class="pp-close-t">收起</span></button>
-            <div class="pp-panel" id="pp-07" hidden><p class="pp-empty">内容摘要与作者手记正在整理中。</p></div>
+            <div class="pp-panel" id="pp-07" hidden>
+              <dl class="pp-doc">
+                <div class="pp-row">
+                  <dt>内容摘要</dt>
+                  <dd><p class="pp-abs">本文介绍了赣语宜春话中句末两种“就是”的功能、意义及其语法化历程。句末“就是<sub>2</sub>”和“就是<sub>3</sub>”分属两种语法化演变模式：“就是<sub>2</sub>”从句中的“就是<sub>1</sub>”移位到句末而来；“就是<sub>3</sub>”来源于充当联系项的“就”结合本身具有主观义的“是”，二者均有反预期的语义，因而结合成可独立使用的叹词，再附缀化演变为句末语气助词。</p></dd>
+                </div>
+                <div class="pp-row">
+                  <dt>关键词</dt>
+                  <dd><p class="pp-keywords"><span>赣语</span><span>宜春话</span><span>“就是”</span><span>语法化</span><span>语气</span></p></dd>
+                </div>
+                <div class="pp-row is-memo">
+                  <dt>作者手记</dt>
+                  <dd><p class="pp-memo is-pending">作者手记正在整理中。</p></dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </li>
         <li>
@@ -346,9 +452,24 @@
           <div>
             <p class="wb-kws"><span>西北方言研究</span><span>数范畴</span><span>复数标记</span></p>
             <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112502.htm#lwcg">临夏话“们”的非复数用法及“们”的性质新探</a></p>
-            <p class="wb-meta"><span class="wb-tag">SSCI / A&amp;HCI</span>刘星、敏春芳 · Journal of Chinese Linguistics 2022(2): 509–531</p>
+            <p class="wb-meta"><span class="wb-tag wb-rep"><span class="wb-star" aria-hidden="true">★</span>代表作</span><span class="wb-tag">SSCI / A&amp;HCI</span>刘星、敏春芳 · Journal of Chinese Linguistics 2022(2): 509–531</p>
             <button type="button" class="pp-toggle" aria-expanded="false" aria-controls="pp-08"><span class="pp-toggle-i" aria-hidden="true"></span><span class="pp-open-t">摘要与手记</span><span class="pp-close-t">收起</span></button>
-            <div class="pp-panel" id="pp-08" hidden><p class="pp-empty">内容摘要与作者手记正在整理中。</p></div>
+            <div class="pp-panel" id="pp-08" hidden>
+              <dl class="pp-doc">
+                <div class="pp-row">
+                  <dt>内容摘要</dt>
+                  <dd><p class="pp-abs">本文以临夏话中指称唯一性事物名词以及不可数名词后加“们”等非复数用法为切入点，重新分析了临夏话“们”的性质。“们”除了可表复数，还可以表约量、尊敬、整体、强调等，这些功能与阿尔泰语系突厥语族语言密切相关，是语言接触的结果。“们”不是单纯的复数标记，也不是无语义的词缀或话题标记，其语义丛核心是表达“大”义，本文将它处理成“大称”标记。大称标记与复数标记相关，这一发现具有语言类型学的价值。</p><p class="pp-abs pp-abs-en" lang="en">After investigating the usages of -men in Linxia dialect, it is found that -men in Linxia dialect is not only used to express plurality, but also approximation, respect, exaggeration and so on. These semantics are consistent with the uses of the plural marker in Altaic Turkic family. We believe that the special usages in Linxia dialect are the result of language contact. Different from previous scholars who think that -men is a plural marker, a meaningless affix or a topic marker, we argue that the core semantics of -men in Linxia dialect is to express “bigness”. We regard it as an augmentative marker.</p></dd>
+                </div>
+                <div class="pp-row">
+                  <dt>关键词</dt>
+                  <dd><p class="pp-keywords"><span>临夏话</span><span>“们”</span><span>大称</span><span>复数标记</span><span>语言接触</span></p></dd>
+                </div>
+                <div class="pp-row is-memo">
+                  <dt>作者手记</dt>
+                  <dd><p class="pp-memo">这篇文章第一次揭示了复数和大称的关系。审稿专家说，这是西北方言“们”的研究中最可靠的一份研究之一。我们发现“们”是一个有主观性的标记，不仅仅是数标记。这篇文章和上面关于小称“唧”的那篇的观点，直接促成了我的第一个教育部社科基金项目——是这个项目点子的来源。</p></dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </li>
         <li>
@@ -358,7 +479,22 @@
             <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112503.htm#lwcg">完成体表“最近将来”及其触发条件</a></p>
             <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星、周由 ·《语言研究集刊》2022(2): 324–339+458–459</p>
             <button type="button" class="pp-toggle" aria-expanded="false" aria-controls="pp-09"><span class="pp-toggle-i" aria-hidden="true"></span><span class="pp-open-t">摘要与手记</span><span class="pp-close-t">收起</span></button>
-            <div class="pp-panel" id="pp-09" hidden><p class="pp-empty">内容摘要与作者手记正在整理中。</p></div>
+            <div class="pp-panel" id="pp-09" hidden>
+              <dl class="pp-doc">
+                <div class="pp-row">
+                  <dt>内容摘要</dt>
+                  <dd><p class="pp-abs">完成体和将来时使用同一标记是世界语言中的罕见现象，赣语宜春话的“谓词短语+去哩”同时具有“完成体”和“最近将来时”两种解读。考察后发现，其最近将来时解读是“去哩”在[+趋向][+临界点]的语境下语法化而形成的，“去哩”表将来不仅对“终止点”敏感，也对“起始点”敏感。受此启发，我们考察发现普通话“了<sub>2</sub>”表“最近将来时”的触发条件也是[+趋向][+临界点]的语境，这也呼应了Bybee等（1994）提出的“将来时”最普遍的来源之一是“向一个目标的移动”。[+趋向]对应于“移动”而[+临界点]则是移动的“目标”。</p></dd>
+                </div>
+                <div class="pp-row">
+                  <dt>关键词</dt>
+                  <dd><p class="pp-keywords"><span>宜春话</span><span>完成体</span><span>最近将来时</span><span>“去哩”</span><span>“了”</span></p></dd>
+                </div>
+                <div class="pp-row is-memo">
+                  <dt>作者手记</dt>
+                  <dd><p class="pp-memo">这篇文章我最得意的点是，我第一次从Vendler的事态类型去考察“完成体表将来”的条件，这种考察方式影响了后面很多学者，成为了一种写作的范式，其实有很多作者引用这一篇文章，但是知网的系统有问题，引了的也没有记录。另外，因为这篇文章，有两位我很喜欢的学者加了我的微信，我很开心，具体是谁就不说啦，这也算学者开心的点吧，得到他人的欣赏。</p></dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </li>
         <li>
@@ -368,7 +504,22 @@
             <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112500.htm#lwcg">重音与同位短语的两种类型</a></p>
             <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星 ·《汉语学习》2021(3): 104–112</p>
             <button type="button" class="pp-toggle" aria-expanded="false" aria-controls="pp-10"><span class="pp-toggle-i" aria-hidden="true"></span><span class="pp-open-t">摘要与手记</span><span class="pp-close-t">收起</span></button>
-            <div class="pp-panel" id="pp-10" hidden><p class="pp-empty">内容摘要与作者手记正在整理中。</p></div>
+            <div class="pp-panel" id="pp-10" hidden>
+              <dl class="pp-doc">
+                <div class="pp-row">
+                  <dt>内容摘要</dt>
+                  <dd><p class="pp-abs">文章通过考察同位短语在重音上的不同表现，发现同位短语不能看作内部性质统一的结构。同位短语内部关系不完全是后项阐释前项的关系，根据重音可以分为限制性修饰关系和“话题—说明”关系两种：重音在同位短语前项时，应该划分为偏正结构；重音在后项之内时，才是真正的同位短语。这可以很好地解释多项式同位短语内部的层次、互换限制和语义关系。</p></dd>
+                </div>
+                <div class="pp-row">
+                  <dt>关键词</dt>
+                  <dd><p class="pp-keywords"><span>同位短语</span><span>重音</span><span>话题</span><span>说明</span><span>修饰</span></p></dd>
+                </div>
+                <div class="pp-row is-memo">
+                  <dt>作者手记</dt>
+                  <dd><p class="pp-memo">我一直很喜欢赵元任先生的《北京话口语语法》，这本书的一大特点是特别关注口语语音层面的信息对语法的影响，比如重音、停顿等，但这些信息是不会反映在书面语中的，因此学者们很容易忽视这些信息。因此，我写了这篇文章，并且后续我一直认为很多副词都可以通过重音区别意义，比如“都”，如果把重音纳入进来，会把语言事实简化很多，可惜这篇“都”的重音文章久投不中，看样子学界接受的人还是不多。</p></dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </li>
         <li>
@@ -378,7 +529,22 @@
             <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112501.htm#lwcg">生成语言学框架下的西北接触方言分析问题</a></p>
             <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星 ·《兰州大学学报（社会科学版）》2021(4): 150–160</p>
             <button type="button" class="pp-toggle" aria-expanded="false" aria-controls="pp-11"><span class="pp-toggle-i" aria-hidden="true"></span><span class="pp-open-t">摘要与手记</span><span class="pp-close-t">收起</span></button>
-            <div class="pp-panel" id="pp-11" hidden><dl class="pp-doc"><div class="pp-row"><dt>内容摘要</dt><dd><p class="pp-abs">利用西北方言材料进行生成框架下的分析时，要尤其注意西北方言受到的阿尔泰语影响：西北方言借用汉语的形式表达阿尔泰语语法内容时，不应该将该形式纳入汉语系统中考虑；SOV语序的阿尔泰语中心语在后，SVO语序的汉语中心语在前，西北方言兼有两种语序，对其分析需证明研究对象所在的语言系统；汉语的话题优先和阿尔泰语的OV语序都会对句子语序造成影响，句法研究要结合语义分析厘清不同结构。</p></dd></div><div class="pp-row"><dt>关键词</dt><dd><p class="pp-keywords"><span>接触语言</span><span>生成分析</span><span>西北方言</span><span>阿尔泰语</span><span>否定</span></p></dd></div><div class="pp-row is-memo"><dt>作者手记</dt><dd><p class="pp-memo">写这篇文章的初衷，是因为看到了袁芳和魏行两位老师写了一篇西北方言副词语序的文章，从生成语言学的视角对西北方言副词的语序进行了很复杂的解释，但是西北方言这种特殊的接触语言真的能用生成语法的思路分析吗？如果分析，需要注意什么问题呢？</p></dd></div></dl></div>
+            <div class="pp-panel" id="pp-11" hidden>
+              <dl class="pp-doc">
+                <div class="pp-row">
+                  <dt>内容摘要</dt>
+                  <dd><p class="pp-abs">利用西北方言材料进行生成框架下的分析时，要尤其注意西北方言受到的阿尔泰语影响：西北方言借用汉语的形式表达阿尔泰语语法内容时，不应该将该形式纳入汉语系统中考虑；SOV语序的阿尔泰语中心语在后，SVO语序的汉语中心语在前，西北方言兼有两种语序，对其分析需证明研究对象所在的语言系统；汉语的话题优先和阿尔泰语的OV语序都会对句子语序造成影响，句法研究要结合语义分析厘清不同结构。</p></dd>
+                </div>
+                <div class="pp-row">
+                  <dt>关键词</dt>
+                  <dd><p class="pp-keywords"><span>接触语言</span><span>生成分析</span><span>西北方言</span><span>阿尔泰语</span><span>否定</span></p></dd>
+                </div>
+                <div class="pp-row is-memo">
+                  <dt>作者手记</dt>
+                  <dd><p class="pp-memo">写这篇文章的初衷，是因为看到了袁芳和魏行两位老师写了一篇西北方言副词语序的文章，从生成语言学的视角对西北方言副词的语序进行了很复杂的解释，但是西北方言这种特殊的接触语言真的能用生成语法的思路分析吗？如果分析，需要注意什么问题呢？</p></dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </li>
       </ul>
