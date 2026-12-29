@@ -128,6 +128,15 @@
 
   /* 学术著作 · 核心观点（书页题记式） */
   .wb-wrap .wb-core{margin-top:1.6rem;}
+  .wb-wrap .wb-core-label{
+    margin:0 0 .85rem; padding:0; border:0;
+    font-family:var(--font-sans); font-size:12px; font-weight:600;
+    letter-spacing:.16em; line-height:1.6; color:var(--ink);
+  }
+  .wb-wrap .wb-core-label::before{
+    content:""; display:inline-block; width:6px; height:6px; margin-right:8px;
+    background:var(--wb-accent); vertical-align:.08em;
+  }
   .wb-wrap .wb-core-lead{margin:0 0 .9rem;font-size:14.2px;line-height:2.05;letter-spacing:.012em;color:#2A2825;}
   .wb-wrap .wb-core-quote{position:relative;margin:0 0 1.5rem;padding:0 0 0 2.2rem;}
   .wb-wrap .wb-core-quote::before{content:"\201C";position:absolute;left:0;top:-.1em;font-family:Georgia,"Times New Roman","Songti SC",serif;font-size:40px;line-height:.9;color:var(--wb-accent);}
@@ -284,6 +293,7 @@
       </div>
 
       <div class="wb-core">
+        <h3 class="wb-core-label">本书主要观点</h3>
         <p class="wb-core-lead">正如18世纪苏格兰哲学家休谟（Hume 1739：1711-1776）在谈到人类心智如何从一个观点进行到下一个观点时说：</p>
         <blockquote class="wb-core-quote">
           <p class="wb-core-en">Were ideas entirely loose and unconnected, chance alone woul’d join them; and ‘tis impossible [that] the same simple ideas should fall regularly into complex ones (as they commonly do) without some bond of union among them, some associating quality, by which one idea naturally introduces another. … The qualities from which this association arises, and by which the mind is[,] after this manner[,] convey’d from one idea to another, are three, viz. Resemblance, Contiguity in time or place, and Cause and Effect.</p>
