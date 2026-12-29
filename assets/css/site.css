@@ -53,6 +53,7 @@ nav a[aria-current]{opacity:1;color:var(--accent);font-weight:600}
 .shell{max-width:1280px;margin:56px auto 92px;padding:0 40px;display:grid;grid-template-columns:minmax(0,1fr) 248px;column-gap:64px;align-items:start}
 main{grid-column:1;grid-row:1;min-width:0}
 [data-include="sections/profile.html"]{grid-column:2;grid-row:1;position:sticky;top:96px;align-self:start}
+[data-include="sections/profile.html"].is-static{position:static}
 [data-include="sections/navigation.html"]{position:sticky;top:0;z-index:20}
 [data-include="sections/navigation.html"] .top{position:static}
 

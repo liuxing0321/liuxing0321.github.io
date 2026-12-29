@@ -32,7 +32,21 @@
       return false;
     }
   }
-  Promise.all(slots.map(load)).then(followHash);
+  Promise.all(slots.map(load)).then(followHash).then(fitSidebar);
+
+  /* 人物栏含底部长段附记后比常见笔记本视口高：放不下时取消吸顶，避免底部文字被裁 */
+  function fitSidebar() {
+    const slot = document.querySelector('[data-include="sections/profile.html"]');
+    if (!slot) return;
+    const wide = window.matchMedia('(min-width: 861px)').matches;
+    const limit = window.innerHeight - 96 - 24;
+    slot.classList.toggle('is-static', wide && slot.offsetHeight > limit);
+  }
+  let fitRaf = 0;
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(fitRaf);
+    fitRaf = requestAnimationFrame(fitSidebar);
+  });
   window.addEventListener('hashchange', followHash);
 
   /* 标签页切换：教学课程（学期）与团队年级（栏目为异步注入，故用事件委托） */
