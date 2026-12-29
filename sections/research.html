@@ -149,6 +149,77 @@
   .wb-wrap .wb-core-cap{margin:.8rem 0 0;font-size:11.5px;letter-spacing:.04em;color:#8A867F;text-align:center;}
   .wb-wrap .wb-core-zoom{font-family:var(--font-label);font-size:11px;letter-spacing:.04em;white-space:nowrap;}
 
+  /* 研究论文 · 每篇的专属空间（原地展开手风琴 / 书页档案式：摘要、关键词、作者手记） */
+  .wb-wrap .wb-pub-note{
+    margin:-.2rem 0 1.05rem;
+    font-size:13px; line-height:1.85; letter-spacing:.02em;
+    color:var(--wb-meta);
+  }
+  .wb-wrap .wb-pub-note::before{
+    content:""; display:inline-block; width:5px; height:5px; margin-right:7px;
+    background:var(--wb-accent); vertical-align:.1em;
+  }
+
+  .wb-wrap .pp-toggle{
+    appearance:none; -webkit-appearance:none;
+    display:inline-flex; align-items:center; gap:.45em;
+    margin:.5rem 0 0; padding:.3em 0; border:0; border-radius:0;
+    background:transparent; cursor:pointer;
+    font-family:var(--font-label); font-size:11px; letter-spacing:.12em; line-height:1.5;
+    color:var(--wb-meta);
+    transition:color .18s ease;
+  }
+  .wb-wrap .pp-toggle:hover{color:var(--ink);}
+  .wb-wrap .pp-toggle:focus-visible{outline:1px solid var(--wb-accent); outline-offset:3px;}
+  .wb-wrap .pp-toggle-i{position:relative; flex:0 0 auto; width:9px; height:9px;}
+  .wb-wrap .pp-toggle-i::before,
+  .wb-wrap .pp-toggle-i::after{
+    content:""; position:absolute; left:0; top:50%; width:9px; height:1px; margin-top:-.5px;
+    background:currentColor; transition:transform .2s ease, opacity .2s ease;
+  }
+  .wb-wrap .pp-toggle-i::after{transform:rotate(90deg);}
+  .wb-wrap .pp-toggle[aria-expanded="true"]{color:var(--wb-accent);}
+  .wb-wrap .pp-toggle[aria-expanded="true"] .pp-toggle-i::after{transform:rotate(0deg); opacity:0;}
+  .wb-wrap .pp-close-t{display:none;}
+  .wb-wrap .pp-toggle[aria-expanded="true"] .pp-open-t{display:none;}
+  .wb-wrap .pp-toggle[aria-expanded="true"] .pp-close-t{display:inline;}
+
+  .wb-wrap .pp-panel{margin:.25rem 0 .4rem; animation:ppReveal .22s ease both;}
+  @keyframes ppReveal{from{opacity:0; transform:translateY(-4px);} to{opacity:1; transform:none;}}
+  @media (prefers-reduced-motion:reduce){.wb-wrap .pp-panel{animation:none;}}
+
+  .wb-wrap .pp-doc{margin:0; border-top:1px solid var(--ink);}
+  .wb-wrap .pp-row{
+    display:grid; grid-template-columns:5.4rem minmax(0,1fr); column-gap:1.1rem;
+    padding:.95rem 0 1rem; border-bottom:1px solid var(--wb-line-soft);
+  }
+  .wb-wrap .pp-row:last-child{border-bottom:0; padding-bottom:.25rem;}
+  .wb-wrap .pp-row dt{
+    padding-top:.2rem;
+    font-family:var(--font-label); font-size:10.5px; letter-spacing:.14em; line-height:1.9;
+    color:var(--wb-faint); white-space:nowrap;
+  }
+  .wb-wrap .pp-row.is-memo dt{color:var(--wb-accent);}
+  .wb-wrap .pp-row.is-memo dt::before{
+    content:""; display:inline-block; width:5px; height:5px; margin-right:.45em;
+    background:currentColor; vertical-align:.12em;
+  }
+  .wb-wrap .pp-row dd{margin:0; min-width:0;}
+  .wb-wrap .pp-abs, .wb-wrap .pp-memo{
+    margin:0; font-size:13.6px; line-height:2; letter-spacing:.012em;
+    color:#2A2825; text-align:justify; text-justify:inter-ideograph;
+  }
+  .wb-wrap .pp-memo{color:#232120;}
+  .wb-wrap .pp-keywords{display:flex; flex-wrap:wrap; gap:.35rem .6rem; margin:0; padding:.15rem 0 0;}
+  .wb-wrap .pp-keywords span{
+    font-size:12px; line-height:1.8; color:#4F4C47; letter-spacing:.04em;
+    border-bottom:1px solid var(--wb-line); padding:0 .1rem .1rem;
+  }
+  .wb-wrap .pp-empty{
+    margin:0; padding:.95rem 0 .2rem; border-top:1px solid var(--wb-line);
+    font-size:12.5px; line-height:1.8; color:var(--wb-faint); letter-spacing:.03em;
+  }
+
   @media (max-width:560px){
     .wb-wrap .wb-list > li{grid-template-columns:3.4rem minmax(0,1fr); column-gap:.65rem;}
     .wb-wrap .wb-title{font-size:14.4px;}
@@ -156,6 +227,9 @@
     .wb-wrap .wb-core-quote{padding-left:1.7rem;}
     .wb-wrap .wb-core-en{font-size:14px;}
     .wb-wrap .wb-core-plate{padding:12px;}
+    .wb-wrap .pp-row{grid-template-columns:minmax(0,1fr); row-gap:.1rem; padding:.8rem 0 .85rem;}
+    .wb-wrap .pp-row dt{padding-top:0;}
+    .wb-wrap .pp-abs, .wb-wrap .pp-memo{font-size:13.3px; line-height:1.95;}
   }
 </style>
 
@@ -195,6 +269,7 @@
       </ul>
 
       <h2 class="wb-sub">研究论文（按年份排列，点击链接内附件可下载原文）</h2>
+      <p class="wb-pub-note">每一篇文章都像自己的孩子，值得一个单独的介绍。</p>
       <ul class="wb-list">
         <li>
           <span class="wb-year">2026</span>
@@ -202,6 +277,8 @@
             <p class="wb-kws"><span>数范畴</span><span>指称</span><span>汉英对比</span></p>
             <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/171503.htm#lwcg">从汉语弱论元名词看汉英光杆名词的数和指称</a></p>
             <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星、李娟鸿 ·《外国语》2026(5): 34–43</p>
+            <button type="button" class="pp-toggle" aria-expanded="false" aria-controls="pp-01"><span class="pp-toggle-i" aria-hidden="true"></span><span class="pp-open-t">摘要与手记</span><span class="pp-close-t">收起</span></button>
+            <div class="pp-panel" id="pp-01" hidden><p class="pp-empty">内容摘要与作者手记正在整理中。</p></div>
           </div>
         </li>
         <li>
@@ -210,6 +287,8 @@
             <p class="wb-kws"><span>情态范畴</span><span>副词</span><span>国际中文教育</span></p>
             <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/171259.htm#lwcg">现实—非现实范畴与汉语限定副词的内部分化——从“光”和“只”的差异谈起</a></p>
             <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星、李娟鸿 ·《汉语学习》2026(3): 45–54</p>
+            <button type="button" class="pp-toggle" aria-expanded="false" aria-controls="pp-02"><span class="pp-toggle-i" aria-hidden="true"></span><span class="pp-open-t">摘要与手记</span><span class="pp-close-t">收起</span></button>
+            <div class="pp-panel" id="pp-02" hidden><p class="pp-empty">内容摘要与作者手记正在整理中。</p></div>
           </div>
         </li>
         <li>
@@ -218,6 +297,8 @@
             <p class="wb-kws"><span>量词</span><span>指称</span><span>语言类型学</span></p>
             <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/134849.htm#lwcg">孟加拉语的量词：类指和个体指之间的转换</a></p>
             <p class="wb-meta"><span class="wb-tag">译作</span>Dayal（耶鲁大学）著，刘星 译 · 载李旭平、程工 编著《亚洲语言的量词：描写与解释》第九章</p>
+            <button type="button" class="pp-toggle" aria-expanded="false" aria-controls="pp-03"><span class="pp-toggle-i" aria-hidden="true"></span><span class="pp-open-t">摘要与手记</span><span class="pp-close-t">收起</span></button>
+            <div class="pp-panel" id="pp-03" hidden><p class="pp-empty">内容摘要与作者手记正在整理中。</p></div>
           </div>
         </li>
         <li>
@@ -226,6 +307,8 @@
             <p class="wb-kws"><span>数范畴</span><span>人称代词</span><span>语言类型学</span></p>
             <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112507.htm#lwcg">复数分裂与人称代词复数的类型</a></p>
             <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星 ·《语言科学》2024(4): 382–395</p>
+            <button type="button" class="pp-toggle" aria-expanded="false" aria-controls="pp-04"><span class="pp-toggle-i" aria-hidden="true"></span><span class="pp-open-t">摘要与手记</span><span class="pp-close-t">收起</span></button>
+            <div class="pp-panel" id="pp-04" hidden><p class="pp-empty">内容摘要与作者手记正在整理中。</p></div>
           </div>
         </li>
         <li>
@@ -234,6 +317,8 @@
             <p class="wb-kws"><span>赣语研究</span><span>数范畴</span><span>小称</span></p>
             <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112504.htm#lwcg">赣语宜春话小称来源的复数标记“唧”——兼谈小称、量词与复数标记的关系</a></p>
             <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星 ·《当代语言学》2023(3): 434–452</p>
+            <button type="button" class="pp-toggle" aria-expanded="false" aria-controls="pp-05"><span class="pp-toggle-i" aria-hidden="true"></span><span class="pp-open-t">摘要与手记</span><span class="pp-close-t">收起</span></button>
+            <div class="pp-panel" id="pp-05" hidden><p class="pp-empty">内容摘要与作者手记正在整理中。</p></div>
           </div>
         </li>
         <li>
@@ -242,6 +327,8 @@
             <p class="wb-kws"><span>交互主观性</span><span>副词</span><span>句法</span></p>
             <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112505.htm#lwcg">从交互性看评价句中程度副词与“的”“了”的共现问题</a></p>
             <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星、龚成龙 ·《世界汉语教学》2023(4): 492–504</p>
+            <button type="button" class="pp-toggle" aria-expanded="false" aria-controls="pp-06"><span class="pp-toggle-i" aria-hidden="true"></span><span class="pp-open-t">摘要与手记</span><span class="pp-close-t">收起</span></button>
+            <div class="pp-panel" id="pp-06" hidden><p class="pp-empty">内容摘要与作者手记正在整理中。</p></div>
           </div>
         </li>
         <li>
@@ -250,6 +337,8 @@
             <p class="wb-kws"><span>赣语研究</span><span>语法化</span><span>句末助词</span></p>
             <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112506.htm#lwcg">赣语宜春话中句末“就是”的特殊用法及演变模式</a></p>
             <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星 ·《汉语史与汉藏语研究》2023(2): 247–265+297</p>
+            <button type="button" class="pp-toggle" aria-expanded="false" aria-controls="pp-07"><span class="pp-toggle-i" aria-hidden="true"></span><span class="pp-open-t">摘要与手记</span><span class="pp-close-t">收起</span></button>
+            <div class="pp-panel" id="pp-07" hidden><p class="pp-empty">内容摘要与作者手记正在整理中。</p></div>
           </div>
         </li>
         <li>
@@ -258,6 +347,8 @@
             <p class="wb-kws"><span>西北方言研究</span><span>数范畴</span><span>复数标记</span></p>
             <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112502.htm#lwcg">临夏话“们”的非复数用法及“们”的性质新探</a></p>
             <p class="wb-meta"><span class="wb-tag">SSCI / A&amp;HCI</span>刘星、敏春芳 · Journal of Chinese Linguistics 2022(2): 509–531</p>
+            <button type="button" class="pp-toggle" aria-expanded="false" aria-controls="pp-08"><span class="pp-toggle-i" aria-hidden="true"></span><span class="pp-open-t">摘要与手记</span><span class="pp-close-t">收起</span></button>
+            <div class="pp-panel" id="pp-08" hidden><p class="pp-empty">内容摘要与作者手记正在整理中。</p></div>
           </div>
         </li>
         <li>
@@ -266,6 +357,8 @@
             <p class="wb-kws"><span>时体范畴</span><span>方言语法</span></p>
             <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112503.htm#lwcg">完成体表“最近将来”及其触发条件</a></p>
             <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星、周由 ·《语言研究集刊》2022(2): 324–339+458–459</p>
+            <button type="button" class="pp-toggle" aria-expanded="false" aria-controls="pp-09"><span class="pp-toggle-i" aria-hidden="true"></span><span class="pp-open-t">摘要与手记</span><span class="pp-close-t">收起</span></button>
+            <div class="pp-panel" id="pp-09" hidden><p class="pp-empty">内容摘要与作者手记正在整理中。</p></div>
           </div>
         </li>
         <li>
@@ -274,6 +367,8 @@
             <p class="wb-kws"><span>韵律语法</span><span>短语结构</span><span>国际中文教育</span></p>
             <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112500.htm#lwcg">重音与同位短语的两种类型</a></p>
             <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星 ·《汉语学习》2021(3): 104–112</p>
+            <button type="button" class="pp-toggle" aria-expanded="false" aria-controls="pp-10"><span class="pp-toggle-i" aria-hidden="true"></span><span class="pp-open-t">摘要与手记</span><span class="pp-close-t">收起</span></button>
+            <div class="pp-panel" id="pp-10" hidden><p class="pp-empty">内容摘要与作者手记正在整理中。</p></div>
           </div>
         </li>
         <li>
@@ -282,6 +377,8 @@
             <p class="wb-kws"><span>西北方言研究</span><span>语言接触</span><span>形式语法</span></p>
             <p class="wb-title"><a href="http://faculty.hust.edu.cn/liuxing123/zh_CN/lwcg/2380107/content/112501.htm#lwcg">生成语言学框架下的西北接触方言分析问题</a></p>
             <p class="wb-meta"><span class="wb-tag">CSSCI</span>刘星 ·《兰州大学学报（社会科学版）》2021(4): 150–160</p>
+            <button type="button" class="pp-toggle" aria-expanded="false" aria-controls="pp-11"><span class="pp-toggle-i" aria-hidden="true"></span><span class="pp-open-t">摘要与手记</span><span class="pp-close-t">收起</span></button>
+            <div class="pp-panel" id="pp-11" hidden><dl class="pp-doc"><div class="pp-row"><dt>内容摘要</dt><dd><p class="pp-abs">利用西北方言材料进行生成框架下的分析时，要尤其注意西北方言受到的阿尔泰语影响：西北方言借用汉语的形式表达阿尔泰语语法内容时，不应该将该形式纳入汉语系统中考虑；SOV语序的阿尔泰语中心语在后，SVO语序的汉语中心语在前，西北方言兼有两种语序，对其分析需证明研究对象所在的语言系统；汉语的话题优先和阿尔泰语的OV语序都会对句子语序造成影响，句法研究要结合语义分析厘清不同结构。</p></dd></div><div class="pp-row"><dt>关键词</dt><dd><p class="pp-keywords"><span>接触语言</span><span>生成分析</span><span>西北方言</span><span>阿尔泰语</span><span>否定</span></p></dd></div><div class="pp-row is-memo"><dt>作者手记</dt><dd><p class="pp-memo">写这篇文章的初衷，是因为看到了袁芳和魏行两位老师写了一篇西北方言副词语序的文章，从生成语言学的视角对西北方言副词的语序进行了很复杂的解释，但是西北方言这种特殊的接触语言真的能用生成语法的思路分析吗？如果分析，需要注意什么问题呢？</p></dd></div></dl></div>
           </div>
         </li>
       </ul>

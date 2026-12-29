@@ -49,6 +49,17 @@
   });
   window.addEventListener('hashchange', followHash);
 
+  /* 论文档案：原地手风琴展开（栏目异步注入，用事件委托；可同时展开多篇） */
+  document.addEventListener('click', (event) => {
+    const btn = event.target.closest('.pp-toggle');
+    if (!btn) return;
+    const panel = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!panel) return;
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    panel.hidden = open;
+  });
+
   /* 标签页切换：教学课程（学期）与团队年级（栏目为异步注入，故用事件委托） */
   const TAB_SETS = [
     { root: '.tc-terms', tab: '.tc-sem', panel: '.tc-sem-panel' },
