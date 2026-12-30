@@ -1,7 +1,7 @@
 <!-- 修改本文件即可更新对应区域；请保留原有 id 和标签结构。 -->
 <style>
   /* ===== 首页题头：黑白朱砂（方案 F） =====
-     不用背景图，纸底上直接排细体大字；只有小标签与短横用朱砂红。 */
+     主标题压华科航拍淡影（方案 D：纸白 87% 洗淡、圆角 14、全句同一种细体）；小标签与短横用朱砂红。 */
   #top .hero{
     background:none;
     color:var(--ink);
@@ -24,25 +24,26 @@
     color:var(--ink);
     text-wrap:balance;
   }
-  #top .hero h1 strong{font-weight:700;}
+  #top .hero h1 strong{font-weight:300;}
 
-  /* 题头主标题：以华中科技大学醉晚亭航拍为底图，标题直接压在图上 */
+  /* 题头主标题：以华中科技大学醉晚亭航拍为底图，用纸白淡化成淡影，墨色标题压在其上 */
   #top .hero .hero-cover{
     position:relative;
     margin:20px 0 0;
     padding:34px 34px 38px;
-    background:#141414 url("assets/images/hust-lake.jpg") center 56%/cover no-repeat;
-    isolation:isolate;
-  }
-  #top .hero .hero-cover::before{
-    content:""; position:absolute; inset:0; z-index:-1;
-    background:linear-gradient(100deg, rgba(12,12,12,.80) 0%, rgba(12,12,12,.64) 46%, rgba(12,12,12,.42) 100%);
+    border-radius:14px;
+    background-color:#F7F6F2;
+    background-image:
+      linear-gradient(rgba(247,246,242,.87), rgba(247,246,242,.87)),
+      url("assets/images/hust-lake.jpg");
+    background-position:center center, center 56%;
+    background-size:auto, cover;
+    background-repeat:no-repeat, no-repeat;
   }
   #top .hero .hero-cover h1{
     margin:0;
     font-size:clamp(34px,calc(7.05vw - 34px),56px);
-    color:#F7F6F2;
-    text-shadow:0 1px 14px rgba(0,0,0,.35);
+    color:var(--ink);
   }
 
   /* 英文题记：小字，左侧墨线，退到次要位置 */
@@ -95,7 +96,7 @@
 
 <div class="hero">
   <div class="eyebrow">LANGUAGE · GRAMMAR · DIALECTS</div>
-  <div class="hero-cover"><h1>从日常语言中，<strong>发现语法规律。</strong></h1></div>
+  <div class="hero-cover"><h1>从日常语言中，发现语法规律。</h1></div>
   <blockquote class="hero-quote">
     <p>It's not the language we want to understand.<br>It's the speaker</p>
     <cite>— Veda, Upanishads</cite>
