@@ -1,0 +1,114 @@
+/* ===== 2027 新年 · 首页入场烟花与祝福 ===== */
+html.ny-lock{overflow:hidden;}
+
+.ny{
+  position:fixed; inset:0; z-index:300;
+  display:flex; align-items:center; justify-content:center;
+  overflow:hidden;
+  background:radial-gradient(120% 85% at 50% 40%, #221b13 0%, #13100c 52%, #0a0907 100%);
+  color:#F3E9D6;
+  font-family:var(--font-sans);
+  opacity:0; transition:opacity .7s ease;
+  -webkit-font-smoothing:antialiased;
+}
+.ny.is-on{opacity:1;}
+.ny.is-out{opacity:0; pointer-events:none;}
+
+.ny-canvas{position:absolute; inset:0; width:100%; height:100%; display:block;}
+
+.ny-card{
+  position:relative; z-index:1;
+  max-width:min(92vw, 780px);
+  padding:24px 16px 10px;
+  text-align:center;
+}
+
+.ny-year{
+  display:flex; align-items:center; justify-content:center; gap:18px;
+  margin:0 0 20px;
+  font-family:var(--font-label);
+  font-size:12px; font-weight:500; letter-spacing:.62em; text-indent:.62em;
+  color:#D8B98A;
+}
+.ny-year::before,.ny-year::after{
+  content:""; width:40px; height:1px;
+  background:linear-gradient(90deg, rgba(216,185,138,0), rgba(216,185,138,.75));
+}
+.ny-year::after{transform:scaleX(-1);}
+
+.ny-title{
+  margin:0;
+  font-family:var(--font-sans);
+  font-size:clamp(56px, 10.5vw, 118px);
+  font-weight:200; line-height:1.14;
+  letter-spacing:.14em; text-indent:.14em;
+  color:#F8EFDD;
+  text-shadow:0 0 46px rgba(240,169,59,.26), 0 2px 30px rgba(0,0,0,.5);
+}
+
+.ny-rule{
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  margin:26px auto 24px;
+}
+.ny-rule::before,.ny-rule::after{content:""; width:44px; height:1px; background:rgba(226,65,47,.85);}
+.ny-rule i{display:block; width:5px; height:5px; background:#E2412F; transform:rotate(45deg);}
+
+.ny-to{
+  margin:0 0 12px;
+  font-size:16px; font-weight:400;
+  letter-spacing:.3em; text-indent:.3em;
+  color:#D8B98A;
+}
+.ny-wish{
+  margin:0;
+  font-size:clamp(18px, 2.6vw, 25px);
+  font-weight:300; line-height:1.9;
+  letter-spacing:.14em; text-indent:.14em;
+  color:#F0E4CD;
+}
+.ny-wish span{display:inline-block; white-space:nowrap; margin:0 .22em;}
+
+.ny-enter{
+  margin:36px 0 0;
+  padding:12px 40px;
+  font-family:var(--font-sans);
+  font-size:12.5px; letter-spacing:.34em; text-indent:.34em;
+  color:#F3E9D6;
+  background:rgba(255,255,255,.02);
+  border:1px solid rgba(243,233,214,.42);
+  border-radius:999px;
+  cursor:pointer;
+  transition:background .35s ease, border-color .35s ease, color .35s ease, box-shadow .35s ease;
+}
+.ny-enter:hover,
+.ny-enter:focus-visible{
+  background:var(--accent); border-color:var(--accent); color:#fff;
+  box-shadow:0 0 0 4px rgba(226,65,47,.22);
+  outline:none;
+}
+
+/* 入场：文字依次浮起 */
+.ny.is-on .ny-card > *{animation:nyUp .95s cubic-bezier(.2,.7,.2,1) both;}
+.ny.is-on .ny-year{animation-delay:.12s;}
+.ny.is-on .ny-title{animation-delay:.24s;}
+.ny.is-on .ny-rule{animation-delay:.46s;}
+.ny.is-on .ny-to{animation-delay:.58s;}
+.ny.is-on .ny-wish{animation-delay:.70s;}
+.ny.is-on .ny-enter{animation-delay:.92s;}
+@keyframes nyUp{
+  from{opacity:0; transform:translateY(14px);}
+  to{opacity:1; transform:none;}
+}
+
+@media (max-width:560px){
+  .ny-year{font-size:11px; letter-spacing:.5em; text-indent:.5em; margin-bottom:16px;}
+  .ny-year::before,.ny-year::after{width:26px;}
+  .ny-to{font-size:14px; letter-spacing:.24em; text-indent:.24em;}
+  .ny-rule{margin:20px auto 18px;}
+  .ny-enter{margin-top:28px; padding:11px 32px;}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .ny{transition:none;}
+  .ny.is-on .ny-card > *{animation:none;}
+}
